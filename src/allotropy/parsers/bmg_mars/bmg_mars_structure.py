@@ -122,6 +122,12 @@ class Header:
             )
             raise AllotropeConversionError(msg)
 
+        # An absorbance read has a single wavelength, which is the first number in the
+        # Raw Data line (e.g. "Raw Data (450 1)" is a read at 450 nm). The two number
+        # formats above assume fluorescence and treat the second number as emission.
+        if read_type is ReadType.ABSORBANCE and excitation_wavelength is not None:
+            wavelength, excitation_wavelength = excitation_wavelength, None
+
         return Header(
             read_type=read_type,
             wavelength=wavelength,
