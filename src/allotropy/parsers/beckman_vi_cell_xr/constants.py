@@ -18,6 +18,9 @@ HEADINGS_TO_PARSER_HEADINGS = {
     "Average diameter (microns)": "Avg. diam. (microns)",
     "Average circularity": "Avg. circ.",
     "Total viable cells / ml (x 10^6)": "Viable cells/ml (x10^6)",
+    # Vi-CELL XR 2.04 exports write a period after "Min" and "Max".
+    "Min. diam. (microns)": "Min diam. (microns)",
+    "Max. diam. (microns)": "Max diam. (microns)",
 }
 
 MODEL_RE = r"Vi-CELL XR (?P<version>\d{1,}\.\d{2,}(.\d{1,})?)"
