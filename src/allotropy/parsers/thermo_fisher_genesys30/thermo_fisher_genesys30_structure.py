@@ -106,7 +106,7 @@ def _get_experiment_type_and_time(experiment_name: str | None) -> tuple[str, str
         measurement_time = (
             datetime.strptime(timestamp, "%Y%m%d%H%M%S")
             .astimezone()
-            .strftime("%d-%m-%Y %I:%M %p")
+            .strftime("%Y-%m-%d %H:%M:%S")
         )
         return experiment_type, measurement_time
     else:
