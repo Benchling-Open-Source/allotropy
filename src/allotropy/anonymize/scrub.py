@@ -132,10 +132,10 @@ class Scrubber:
     """Replaces identifiers consistently: one value always becomes one token."""
 
     def __init__(
-        self, seed: str, extra_terms: Iterable[str] = (), perturb: float = 0.0
+        self, seed: str, extra_terms: Iterable[str] = (), amount: float = 0.0
     ) -> None:
         self._seed = seed.encode()
-        self.perturb = perturb  # fraction, 0.02 for 2%
+        self.amount = amount  # fraction, 0.02 for 2%
         self.terms = [t for t in extra_terms if t]
         self._term_pattern = (
             re.compile(
@@ -199,13 +199,13 @@ class Scrubber:
 
     # -- numbers --------------------------------------------------------------
 
-    def perturb_number(self, token: str) -> str:
-        """A decimal number nudged by up to self.perturb of its value, written with
+    def nudge_decimal(self, token: str) -> str:
+        """A decimal number nudged by up to self.amount of its value, written with
         the same sign, decimal places, exponent and integer width. The same input
         always gives the same output, so replicates stay equal. Anything that is not
         a plain decimal is returned as is."""
         m = DECIMAL.fullmatch(token)
-        if not self.perturb or m is None:
+        if not self.amount or m is None:
             return token
         sign, whole, frac, exponent = (
             m.group(1),
@@ -218,7 +218,7 @@ class Scrubber:
             return token
         stream = self._stream("num:" + token, 2)
         direction = 1 if stream[0] % 2 else -1
-        magnitude = self.perturb * (0.25 + 0.75 * stream[1] / 255)
+        magnitude = self.amount * (0.25 + 0.75 * stream[1] / 255)
         decimals = len(frac)
         mantissa = abs(float(f"{whole}.{frac}"))
 
@@ -239,10 +239,10 @@ class Scrubber:
         return out
 
     def nudge_int(self, token: str) -> str:
-        """A whole number moved by up to self.perturb of its value (at least 1), with the
+        """A whole number moved by up to self.amount of its value (at least 1), with the
         same sign and leading zeros. 0 stays 0, and a positive number stays positive."""
         m = INTEGER.fullmatch(token)
-        if not self.perturb or m is None:
+        if not self.amount or m is None:
             return token
         sign, digits = m.group(1), m.group(2)
         value = int(digits)
@@ -250,7 +250,7 @@ class Scrubber:
             return token
         stream = self._stream("int:" + token, 2)
         direction = 1 if stream[0] % 2 else -1
-        delta = max(1, round(value * self.perturb * (0.25 + 0.75 * stream[1] / 255)))
+        delta = max(1, round(value * self.amount * (0.25 + 0.75 * stream[1] / 255)))
         new = value + direction * delta
         if new <= 0:
             new = value + delta
@@ -260,12 +260,12 @@ class Scrubber:
     def nudge_word(self, token: str) -> str:
         """A word with a few characters swapped for others of the same kind (digit for
         digit, upper for upper, lower for lower). Length and shape are unchanged."""
-        if not self.perturb:
+        if not self.amount:
             return token
         positions = [i for i, c in enumerate(token) if c.isalnum() and c.isascii()]
         if not positions:
             return token
-        count = max(1, round(len(token) * self.perturb))
+        count = max(1, round(len(token) * self.amount))
         stream = self._stream("word:" + token, 2 * count + 2)
         chars = list(token)
         for n in range(min(count, len(positions))):

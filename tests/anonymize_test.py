@@ -1,18 +1,17 @@
-"""Tests for scripts/batch_convert (see its README)."""
+"""Tests for allotropy.anonymize."""
 
 import io
 import json
 from pathlib import Path
 import re
-import sys
 import zipfile
 
-from click.testing import CliRunner
 import pytest
 
-sys.path.insert(0, str(Path(__file__).parent.parent / "scripts" / "batch_convert"))
-
-from batch_anonymize import (  # noqa: E402
+from allotropy.anonymize import convert
+from allotropy.anonymize.cli import main
+from allotropy.anonymize.nudge import DECIMAL, Document, INT, WORD
+from allotropy.anonymize.scrub import (
     CONSERVATIVE,
     decode,
     is_zip,
@@ -20,13 +19,19 @@ from batch_anonymize import (  # noqa: E402
     scrub_bytes,
     Scrubber,
 )
-import batch_convert  # noqa: E402
-from batch_perturb import DECIMAL, Document, INT, WORD  # noqa: E402
 
 GEN5 = (
     Path(__file__).parent
     / "parsers/agilent_gen5/testdata/absorbance/010307_114129_BNCH654563_stdcurve_singleplate01.txt"
 )
+
+
+def _run(argv: list[str]) -> int:
+    try:
+        main(argv)
+    except SystemExit as e:
+        return int(e.code or 0)
+    return 0
 
 
 @pytest.fixture
@@ -230,9 +235,7 @@ def test_collect_files_skips_what_it_should(tmp_path: Path) -> None:
     (root / "big.txt").write_bytes(b"x" * 2_000_000)
     (root / "link.txt").symlink_to(root / "a" / "one.txt")
     (root / "loop").symlink_to(root)
-    files, skipped = batch_convert.collect_files(
-        root, (root / "out").resolve(), 1_000_000
-    )
+    files, skipped = convert.collect_files(root, (root / "out").resolve(), 1_000_000)
     assert [p.relative_to(root).as_posix() for p in files] == [
         "a/b/one.txt",
         "a/one.txt",
@@ -241,13 +244,13 @@ def test_collect_files_skips_what_it_should(tmp_path: Path) -> None:
 
 
 def test_reason_key_groups_by_shape() -> None:
-    a = batch_convert.Outcome(
+    a = convert.Outcome(
         ok=False, vendor="V", error_type="E", error="Bad value 'x1' at row 12"
     )
-    b = batch_convert.Outcome(
+    b = convert.Outcome(
         ok=False, vendor="V", error_type="E", error="Bad value 'zz' at row 99"
     )
-    assert batch_convert.reason_key(a) == batch_convert.reason_key(b)
+    assert convert.reason_key(a) == convert.reason_key(b)
 
 
 def test_timeout_is_a_result(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
@@ -261,7 +264,7 @@ def test_timeout_is_a_result(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) ->
     f = tmp_path / "slow.txt"
     f.write_text("x")
     start = time.monotonic()
-    outcome = batch_convert.convert_one(str(f), None, None, 1, None)
+    outcome = convert.convert_one(str(f), None, None, 1, None)
     assert time.monotonic() - start < 5
     assert not outcome.ok and outcome.error_type == "Timeout"
 
@@ -272,7 +275,7 @@ def test_timeout_is_a_result(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) ->
 def test_garbage_is_a_failure_not_a_crash(tmp_path: Path, data: bytes) -> None:
     f = tmp_path / "g.csv"
     f.write_bytes(data)
-    outcome = batch_convert.convert_one(str(f), None, None, 30, None)
+    outcome = convert.convert_one(str(f), None, None, 30, None)
     assert not outcome.ok
     assert outcome.error_type
 
@@ -287,11 +290,10 @@ def test_end_to_end(tmp_path: Path) -> None:
     (src / "plates" / "broken.txt").write_text(broken)
     (src / "plates" / "notes.pdf").write_bytes(b"%PDF-1.4\n\x00\x01\x02")
     out = tmp_path / "out"
-    result = CliRunner().invoke(
-        batch_convert.main,
-        [str(src), "--out", str(out), "-j", "2", "--redact", "acme_run", "--seed", "t"],
+    result = _run(
+        [str(src), "--out", str(out), "-j", "2", "--redact", "acme_run", "--seed", "t"]
     )
-    assert result.exit_code == 0, result.output
+    assert result == 0
     private = (out / "private" / "report.csv").read_text()
     assert f"plates/good.txt,{len(good.encode())}" in private.replace("\r", "")
     shared = sorted(p.name for p in (out / "shareable").iterdir())
@@ -312,8 +314,8 @@ def test_refuses_a_non_empty_out_dir(tmp_path: Path) -> None:
     out = tmp_path / "out"
     out.mkdir()
     (out / "keep.txt").write_text("x")
-    result = CliRunner().invoke(batch_convert.main, [str(src), "--out", str(out)])
-    assert result.exit_code != 0
+    result = _run([str(src), "--out", str(out)])
+    assert result != 0
     assert (out / "keep.txt").read_text() == "x"
 
 
@@ -334,7 +336,7 @@ def test_refuses_a_non_empty_out_dir(tmp_path: Path) -> None:
     ],
 )
 def test_labels_match_whole_words(key: str, *, expected: bool) -> None:
-    from batch_anonymize import is_label
+    from allotropy.anonymize.scrub import is_label
 
     assert is_label(key) is expected
 
@@ -351,16 +353,16 @@ def test_assigned_quantity_is_untouched(scrubber: Scrubber) -> None:
 
 def test_fingerprint_ignores_strings_but_not_numbers() -> None:
     a = {"x": [1, 2.5, {"name": "alice"}], "n": float("nan")}
-    assert batch_convert.fingerprint(a) == batch_convert.fingerprint(
+    assert convert.fingerprint(a) == convert.fingerprint(
         {"x": [1, 2.5, {"name": "bob"}], "n": float("nan")}
     )
-    assert batch_convert.fingerprint(a) != batch_convert.fingerprint(
+    assert convert.fingerprint(a) != convert.fingerprint(
         {"x": [1, 2.6, {"name": "alice"}], "n": float("nan")}
     )
-    assert batch_convert.fingerprint(a) != batch_convert.fingerprint(
+    assert convert.fingerprint(a) != convert.fingerprint(
         {"x": [1, 2.5], "n": float("nan")}
     )
-    assert batch_convert.fingerprint(a) != batch_convert.fingerprint(
+    assert convert.fingerprint(a) != convert.fingerprint(
         {"x": [1, 2.5, {"nam": "alice"}], "n": float("nan")}
     )
 
@@ -369,17 +371,15 @@ def test_fingerprint_ignores_strings_but_not_numbers() -> None:
     "option", [["--vendor", "NOT_A_VENDOR"], ["--encoding", "not-a-codec"]]
 )
 def test_bad_options_are_rejected_before_any_work(
-    tmp_path: Path, option: list[str]
+    tmp_path: Path, option: list[str], capsys: pytest.CaptureFixture[str]
 ) -> None:
     src = tmp_path / "in"
     src.mkdir()
     (src / "a.txt").write_text("x")
     out = tmp_path / "out"
-    result = CliRunner().invoke(
-        batch_convert.main, [str(src), "--out", str(out), *option]
-    )
-    assert result.exit_code != 0
-    assert "Unrecognized" in result.output
+    result = _run([str(src), "--out", str(out), *option])
+    assert result != 0
+    assert "Unrecognized" in capsys.readouterr().err
     assert not out.exists()
 
 
@@ -394,17 +394,17 @@ def test_a_stray_angle_bracket_does_not_hide_a_later_element(
 
 @pytest.fixture
 def perturber() -> Scrubber:
-    return Scrubber("seed", perturb=0.02)
+    return Scrubber("seed", amount=0.02)
 
 
 @pytest.mark.parametrize(
     "token",
     ["0.557", "68.7", "-1.250", "+3.10", "12.00", "0.001", "1.5e-3", "007.50", "100.0"],
 )
-def test_perturbed_numbers_keep_their_shape(perturber: Scrubber, token: str) -> None:
-    new = perturber.perturb_number(token)
+def test_nudged_decimals_keep_their_shape(perturber: Scrubber, token: str) -> None:
+    new = perturber.nudge_decimal(token)
     assert new != token
-    assert new == perturber.perturb_number(token)
+    assert new == perturber.nudge_decimal(token)
     assert new[0] == token[0] if token[0] in "+-" else True
     assert len(new.split(".")[1].split("e")[0]) == len(
         token.split(".")[1].split("e")[0]
@@ -418,11 +418,11 @@ def test_perturbed_numbers_keep_their_shape(perturber: Scrubber, token: str) -> 
 
 
 @pytest.mark.parametrize("token", ["0.0", "630", "3.12.08", "1.2.3.4", "abc", "1,5"])
-def test_perturb_leaves_everything_else_alone(perturber: Scrubber, token: str) -> None:
-    assert perturber.perturb_number(token) == token
+def test_nudge_leaves_everything_else_alone(perturber: Scrubber, token: str) -> None:
+    assert perturber.nudge_decimal(token) == token
 
 
-def test_perturb_off_by_default(scrubber: Scrubber) -> None:
+def test_nudging_is_off_without_an_amount(scrubber: Scrubber) -> None:
     assert scrubber.scrub_text("Value 0.557\n")[0] == "Value 0.557\n"
 
 
@@ -430,13 +430,13 @@ def test_shape_fingerprint_ignores_values_but_not_types() -> None:
     a = {"x": [1, 2.5], "n": float("nan")}
     same_shape = {"x": [1, 2.6], "n": float("nan")}
     other_type = {"x": [1.0, 2.5], "n": float("nan")}
-    assert batch_convert.fingerprint(a, exact=False) == batch_convert.fingerprint(
+    assert convert.fingerprint(a, exact=False) == convert.fingerprint(
         same_shape, exact=False
     )
-    assert batch_convert.fingerprint(a, exact=False) != batch_convert.fingerprint(
+    assert convert.fingerprint(a, exact=False) != convert.fingerprint(
         other_type, exact=False
     )
-    assert batch_convert.fingerprint(a) != batch_convert.fingerprint(same_shape)
+    assert convert.fingerprint(a) != convert.fingerprint(same_shape)
 
 
 @pytest.mark.parametrize("token", ["630", "5", "-12", "007", "100000", "1"])
@@ -563,10 +563,8 @@ def test_end_to_end_nudges_what_the_parser_accepts(tmp_path: Path) -> None:
     )
     (src / "broken.txt").write_text(broken)
     out = tmp_path / "out"
-    result = CliRunner().invoke(
-        batch_convert.main, [str(src), "--out", str(out), "--seed", "t"]
-    )
-    assert result.exit_code == 0, result.output
+    result = _run([str(src), "--out", str(out), "--seed", "t"])
+    assert result == 0
     copy = next(p for p in (out / "shareable").iterdir() if p.suffix == ".txt")
     body = copy.read_text()
     assert "jsmith" not in body and "3.12.08" in body
@@ -574,15 +572,13 @@ def test_end_to_end_nudges_what_the_parser_accepts(tmp_path: Path) -> None:
     assert "nudged" in (out / "private" / "report.csv").read_text()
 
 
-def test_perturb_zero_leaves_values_alone(tmp_path: Path) -> None:
+def test_nudge_zero_leaves_values_alone(tmp_path: Path) -> None:
     src = tmp_path / "in"
     src.mkdir()
     (src / "broken.txt").write_text("Operator\tjsmith\nValue\t0.557\n")
     out = tmp_path / "out"
-    result = CliRunner().invoke(
-        batch_convert.main, [str(src), "--out", str(out), "--perturb", "0"]
-    )
-    assert result.exit_code == 0, result.output
+    result = _run([str(src), "--out", str(out), "--nudge", "0"])
+    assert result == 0
     copy = next(p for p in (out / "shareable").iterdir() if p.suffix == ".txt")
     assert "0.557" in copy.read_text() and "jsmith" not in copy.read_text()
 
@@ -606,5 +602,5 @@ def test_finding_values_in_a_large_file_stays_linear() -> None:
         assert document is not None
         tokens = document.tokens()
         assert len(tokens) > 50000
-        document.render(Scrubber("s", perturb=0.05), tokens)
+        document.render(Scrubber("s", amount=0.05), tokens)
     assert time.monotonic() - start < 10

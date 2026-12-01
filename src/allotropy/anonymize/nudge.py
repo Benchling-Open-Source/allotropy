@@ -13,7 +13,7 @@ import io
 import re
 import zipfile
 
-from batch_anonymize import decode, is_zip, Scrubber
+from allotropy.anonymize.scrub import decode, is_zip, Scrubber
 
 DECIMAL = "decimal"
 INT = "int"
@@ -186,7 +186,7 @@ def _encode(text: str, codec: str) -> bytes:
 
 def nudge(scrubber: Scrubber, token: Token) -> str:
     if token.kind == DECIMAL:
-        return scrubber.perturb_number(token.text)
+        return scrubber.nudge_decimal(token.text)
     if token.kind == INT:
         return scrubber.nudge_int(token.text)
     return scrubber.nudge_word(token.text)
