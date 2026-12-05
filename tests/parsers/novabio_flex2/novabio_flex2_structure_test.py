@@ -85,6 +85,32 @@ def test_create_sample() -> None:
     assert sample.oxygen_saturation == 100.0
 
 
+@pytest.mark.parametrize(
+    "cell_density_dilution,expected_dilution_factor",
+    [
+        ("1:1", 1.0),
+        ("1:01", 1.0),
+        ("1:6", 6.0),
+        ("1:20", 20.0),
+        ("", None),
+    ],
+)
+def test_create_sample_cell_density_dilution_factor(
+    cell_density_dilution: str, expected_dilution_factor: float | None
+) -> None:
+    data = {
+        "Sample ID": "SAMPLE_1",
+        "Sample Type": "Default",
+        "Date & Time": "2026-01-01 09:17:09",
+        "Operator": "OP0001",
+        "Viability": 84.5,
+        "Cell Density Dilution": cell_density_dilution,
+    }
+    sample = Sample.create(SeriesData(), SeriesData(pd.Series(data=data)))
+
+    assert sample.cell_density_dilution_factor == expected_dilution_factor
+
+
 def _get_detection_types(**sample_properties: Any) -> list[str | None]:
     sample = Sample(
         identifier="SAMPLE_1",
