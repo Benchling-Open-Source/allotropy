@@ -117,6 +117,31 @@ def test_iso_dates_are_not_nudged() -> None:
     assert [t.text for t in doc.tokens() if t.kind == INT] == ["12"]
 
 
+def _nudged_text(text: str) -> str:
+    doc = Document.parse("r.csv", text.encode())
+    assert doc is not None
+    return doc.render(Scrubber("seed", amount=0.05), doc.tokens()).decode()
+
+
+def test_different_names_stay_different_after_nudging() -> None:
+    rows = [f"P,Patient {i:03d},{i}.5" for i in range(1, 9)]
+    out = _nudged_text("\n".join(rows) + "\n")
+    names = [line.split(",")[1] for line in out.splitlines()]
+    assert len(set(names)) == len(names)
+
+
+def test_headers_and_file_extensions_are_left_alone() -> None:
+    text = (
+        "Plate Reader Export,,\n"
+        "Protocol,C:\\Assays\\ELISA_IL6_v3.prt,\n"
+        "Well,Sample,Absorbance 450nm\n"
+        "A1,Std 1,2.381\n"
+    )
+    out = _nudged_text(text)
+    assert out.splitlines()[:3] == text.splitlines()[:3]
+    assert out.splitlines()[3] != text.splitlines()[3]
+
+
 def test_same_value_same_token_everywhere(scrubber: Scrubber) -> None:
     a, _ = scrubber.scrub_text("User: jsmith\n")
     b, _ = scrubber.scrub_text("C:\\Users\\jsmith\\x\n")
@@ -488,7 +513,7 @@ def _tokens(text: str, name: str = "x.txt") -> list[tuple[str, str]]:
 
 def test_tokens_skip_times_dates_versions_and_keywords() -> None:
     found = _tokens(
-        "Plate 1 at 9:00:04 on 10/10/2022 Software Version 3.12 v3.12.08 NaN null 0.557 630 A1\n"
+        "Plate 1 at 9:00:04 on 10/10/2022 Software Version 3.12 v3.12.08 NaN null,0.557,630,A1\n"
     )
     assert (DECIMAL, "0.557") in found and (INT, "630") in found and (INT, "1") in found
     assert (WORD, "Plate") in found and (WORD, "Software") in found
