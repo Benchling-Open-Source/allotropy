@@ -102,6 +102,20 @@ def test_conservative_level_leaves_labelled_fields(scrubber: Scrubber) -> None:
     assert "/Users/jsmith" not in out
 
 
+def test_label_in_a_later_column_is_scrubbed(scrubber: Scrubber) -> None:
+    text = "Instrument,PR-9000,Serial Number,SN-48213907,\nOperator,jsmith,Computer,LAB-PC-07\n"
+    out, _ = scrubber.scrub_text(text)
+    for secret in ("SN-48213907", "jsmith", "LAB-PC-07"):
+        assert secret not in out
+    assert "PR-9000" in out
+    assert len(out.splitlines()) == 2
+
+
+def test_iso_dates_are_not_nudged() -> None:
+    doc = Document.parse("r.csv", b"Run Date,2026-04-12 09:41:07,12\n")
+    assert [t.text for t in doc.tokens() if t.kind == INT] == ["12"]
+
+
 def test_same_value_same_token_everywhere(scrubber: Scrubber) -> None:
     a, _ = scrubber.scrub_text("User: jsmith\n")
     b, _ = scrubber.scrub_text("C:\\Users\\jsmith\\x\n")

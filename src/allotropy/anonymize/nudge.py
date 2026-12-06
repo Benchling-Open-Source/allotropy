@@ -21,10 +21,10 @@ WORD = "word"
 KINDS = (DECIMAL, INT, WORD)
 
 # 12.5, -0.004, 1.5e-3 | 630, -5 | Sample, BNCH654563. Not a time (9:00:04), a date
-# (10/10/2022), a version (3.12.08), a path piece, or a word fragment.
+# (10/10/2022, 2022-10-10), a version (3.12.08), a path piece, or a word fragment.
 TOKEN = re.compile(
     r"(?P<decimal>(?<![\w.:/\\-])[-+]?\d+\.\d+(?:[eE][-+]?\d+)?(?![\w.:/\\]))"
-    r"|(?P<int>(?<![\w.:/\\-])[-+]?\d+(?![\w.:/\\]|\.\d))"
+    r"|(?P<int>(?<![\w.:/\\-])[-+]?\d+(?![\w.:/\\]|\.\d|-\d))"
     r"|(?P<word>(?<![\w\\])[A-Za-z][A-Za-z0-9_]{2,}(?!\w))"
 )
 VERSION_BEFORE = re.compile(r"version[^\n\d]{0,3}$", re.IGNORECASE)

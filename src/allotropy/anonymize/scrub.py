@@ -99,9 +99,10 @@ GUID = re.compile(r"\b[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}\b")
 IPV4 = re.compile(
     r"(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\d.])"
 )
-# "Serial Number<TAB>123", "Operator: jsmith", "\"User Name\",\"jsmith\"".
+# "Serial Number<TAB>123", "Operator: jsmith", "\"User Name\",\"jsmith\"", and
+# a label in any later column ("Instrument,PR-9000,Serial Number,SN-1").
 LABEL_LINE = re.compile(
-    r"(?m)^(?P<k>[^\t,:=\r\n]+)(?P<sep>[\t,:=]+ ?)(?P<v>[^\t,\r\n]+)"
+    r"(?m)(?:^|(?<=[\t,]))(?P<k>[^\t,:=\r\n]+)(?P<sep>[\t,:=]+ ?)(?P<v>[^\t,\r\n]+)"
 )
 # <Operator>jsmith</Operator>
 LABEL_ELEMENT = re.compile(r"(<(?P<tag>[\w.:-]+)(?:\s[^<>]*)?>)(?P<v>[^<]+)(</)")
