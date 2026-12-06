@@ -50,6 +50,8 @@ pip install allotropy
 python -m allotropy.anonymize path/to/exports --out anonymized
 ```
 
+From a checkout of this repo, `hatch run anonymize path/to/exports --out anonymized` does the same.
+
 See [the anonymize README](src/allotropy/anonymize/README.md).
 
 # Specific setup and build instructions
