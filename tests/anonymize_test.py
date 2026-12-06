@@ -113,6 +113,7 @@ def test_label_in_a_later_column_is_scrubbed(scrubber: Scrubber) -> None:
 
 def test_iso_dates_are_not_nudged() -> None:
     doc = Document.parse("r.csv", b"Run Date,2026-04-12 09:41:07,12\n")
+    assert doc is not None
     assert [t.text for t in doc.tokens() if t.kind == INT] == ["12"]
 
 
