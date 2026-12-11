@@ -327,3 +327,19 @@ def testcreate_measurement_groups_with_regions() -> None:
             data_sources=[region_2_data_source],
         ),
     ]
+
+
+def testcreate_measurement_groups_orders_regions_by_numeric_start() -> None:
+    # As text, "100" sorts before "35", so the regions must be ordered as numbers.
+    samples_xml = get_samples_xml(with_regions=True)
+    region_starts = samples_xml.findall(".//Regions/Region/From")
+    region_starts[0].text = "100"
+    region_starts[1].text = "35"
+
+    groups, _ = create_measurement_groups(samples_xml)
+
+    data_regions = groups[0].measurements[0].processed_data.data_regions
+    assert [(region.name, region.start) for region in data_regions] == [
+        ("1", 35.0),
+        ("2", 100.0),
+    ]
