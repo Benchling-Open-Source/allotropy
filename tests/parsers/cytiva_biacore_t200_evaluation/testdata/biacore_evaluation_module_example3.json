@@ -11,7 +11,7 @@
             "software version": "3.0",
             "UNC path": "tests/parsers/cytiva_biacore_t200_evaluation/testdata/biacore_evaluation_module_example3.bme",
             "custom information document": {
-                "account identifier": "l093442",
+                "account identifier": "u100002",
                 "operating system type": "Win32NT",
                 "operating system version": "6.2.9200.0"
             }
@@ -204,10 +204,6 @@
                                             "kd error": {
                                                 "value": 1.90999005478288e-07,
                                                 "unit": "s^-1"
-                                            },
-                                            "KD error": {
-                                                "value": 1.90999005478288e-07,
-                                                "unit": "M"
                                             },
                                             "Rmax error": {
                                                 "value": 0.00647047093602108,
@@ -426,10 +422,6 @@
                                             "kinetics chi squared": {
                                                 "value": 0.0900892916413771,
                                                 "unit": "(unitless)"
-                                            },
-                                            "kd error": {
-                                                "value": 3.63108194503358e-07,
-                                                "unit": "s^-1"
                                             },
                                             "KD error": {
                                                 "value": 3.63108194503358e-07,
@@ -653,10 +645,6 @@
                                                 "value": 0.018419431580609,
                                                 "unit": "(unitless)"
                                             },
-                                            "kd error": {
-                                                "value": 5.47925108616878e-10,
-                                                "unit": "s^-1"
-                                            },
                                             "KD error": {
                                                 "value": 5.47925108616878e-10,
                                                 "unit": "M"
@@ -829,7 +817,7 @@
                         "experimental data identifier": "MASKED_EXPERIMENTAL_DATA_ID"
                     }
                 },
-                "analyst": "l093442"
+                "analyst": "u100002"
             },
             {
                 "measurement aggregate document": {
@@ -1013,10 +1001,6 @@
                                             "kd error": {
                                                 "value": 1.90999005478288e-07,
                                                 "unit": "s^-1"
-                                            },
-                                            "KD error": {
-                                                "value": 1.90999005478288e-07,
-                                                "unit": "M"
                                             },
                                             "Rmax error": {
                                                 "value": 0.00647047093602108,
@@ -1235,10 +1219,6 @@
                                             "kinetics chi squared": {
                                                 "value": 0.0900892916413771,
                                                 "unit": "(unitless)"
-                                            },
-                                            "kd error": {
-                                                "value": 3.63108194503358e-07,
-                                                "unit": "s^-1"
                                             },
                                             "KD error": {
                                                 "value": 3.63108194503358e-07,
@@ -1462,10 +1442,6 @@
                                                 "value": 0.018419431580609,
                                                 "unit": "(unitless)"
                                             },
-                                            "kd error": {
-                                                "value": 5.47925108616878e-10,
-                                                "unit": "s^-1"
-                                            },
                                             "KD error": {
                                                 "value": 5.47925108616878e-10,
                                                 "unit": "M"
@@ -1638,7 +1614,7 @@
                         "experimental data identifier": "MASKED_EXPERIMENTAL_DATA_ID"
                     }
                 },
-                "analyst": "l093442"
+                "analyst": "u100002"
             },
             {
                 "measurement aggregate document": {
@@ -1822,10 +1798,6 @@
                                             "kd error": {
                                                 "value": 1.90999005478288e-07,
                                                 "unit": "s^-1"
-                                            },
-                                            "KD error": {
-                                                "value": 1.90999005478288e-07,
-                                                "unit": "M"
                                             },
                                             "Rmax error": {
                                                 "value": 0.00647047093602108,
@@ -2044,10 +2016,6 @@
                                             "kinetics chi squared": {
                                                 "value": 0.0900892916413771,
                                                 "unit": "(unitless)"
-                                            },
-                                            "kd error": {
-                                                "value": 3.63108194503358e-07,
-                                                "unit": "s^-1"
                                             },
                                             "KD error": {
                                                 "value": 3.63108194503358e-07,
@@ -2271,10 +2239,6 @@
                                                 "value": 0.018419431580609,
                                                 "unit": "(unitless)"
                                             },
-                                            "kd error": {
-                                                "value": 5.47925108616878e-10,
-                                                "unit": "s^-1"
-                                            },
                                             "KD error": {
                                                 "value": 5.47925108616878e-10,
                                                 "unit": "M"
@@ -2447,7 +2411,7 @@
                         "experimental data identifier": "MASKED_EXPERIMENTAL_DATA_ID"
                     }
                 },
-                "analyst": "l093442"
+                "analyst": "u100002"
             },
             {
                 "measurement aggregate document": {
@@ -2631,10 +2595,6 @@
                                             "kd error": {
                                                 "value": 1.90999005478288e-07,
                                                 "unit": "s^-1"
-                                            },
-                                            "KD error": {
-                                                "value": 1.90999005478288e-07,
-                                                "unit": "M"
                                             },
                                             "Rmax error": {
                                                 "value": 0.00647047093602108,
@@ -2853,10 +2813,6 @@
                                             "kinetics chi squared": {
                                                 "value": 0.0900892916413771,
                                                 "unit": "(unitless)"
-                                            },
-                                            "kd error": {
-                                                "value": 3.63108194503358e-07,
-                                                "unit": "s^-1"
                                             },
                                             "KD error": {
                                                 "value": 3.63108194503358e-07,
@@ -3080,10 +3036,6 @@
                                                 "value": 0.018419431580609,
                                                 "unit": "(unitless)"
                                             },
-                                            "kd error": {
-                                                "value": 5.47925108616878e-10,
-                                                "unit": "s^-1"
-                                            },
                                             "KD error": {
                                                 "value": 5.47925108616878e-10,
                                                 "unit": "M"
@@ -3256,7 +3208,7 @@
                         "experimental data identifier": "MASKED_EXPERIMENTAL_DATA_ID"
                     }
                 },
-                "analyst": "l093442"
+                "analyst": "u100002"
             }
         ]
     }
