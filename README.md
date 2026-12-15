@@ -41,6 +41,19 @@ bytes_io = BytesIO(file_stream)
 asm_dict = allotrope_from_io(bytes_io, Vendor.MOLDEV_SOFTMAX_PRO)
 ```
 
+## Sharing files that fail to convert
+
+Convert a whole folder, and get anonymized copies of the files that fail, ready to share (for example on an issue):
+
+```sh
+pip install allotropy
+python -m allotropy.anonymize path/to/exports --out anonymized
+```
+
+From a checkout of this repo, `hatch run anonymize path/to/exports --out anonymized` does the same.
+
+See [the anonymize README](src/allotropy/anonymize/README.md).
+
 # Specific setup and build instructions
 
 `.gitignore`: used standard GitHub Python template and added their recommended JetBrains lines
