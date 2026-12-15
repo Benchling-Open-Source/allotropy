@@ -105,6 +105,8 @@ class Header:
         ).group(0)
 
         # iterate over filter formats, to parse Ex/Em
+        wavelength: float | None = None
+        excitation_wavelength: float | None = None
         for _, (pattern, handler) in Header.FILTER_FORMATS.items():
             match = re.match(pattern, raw_data_line)
             if match:
@@ -121,6 +123,12 @@ class Header:
                 f"{', '.join(Header.FILTER_FORMATS.keys())}"
             )
             raise AllotropeConversionError(msg)
+
+        # An absorbance read has a single wavelength, which is the first number in the
+        # Raw Data line (e.g. "Raw Data (450 1)" is a read at 450 nm). The two number
+        # formats above assume fluorescence and treat the second number as emission.
+        if read_type is ReadType.ABSORBANCE and excitation_wavelength is not None:
+            wavelength, excitation_wavelength = excitation_wavelength, None
 
         return Header(
             read_type=read_type,
