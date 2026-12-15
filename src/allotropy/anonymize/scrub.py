@@ -99,9 +99,10 @@ GUID = re.compile(r"\b[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}\b")
 IPV4 = re.compile(
     r"(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\d.])"
 )
-# "Serial Number<TAB>123", "Operator: jsmith", "\"User Name\",\"jsmith\"".
+# "Serial Number<TAB>123", "Operator: jsmith", "\"User Name\",\"jsmith\"", and
+# a label in any later column ("Instrument,PR-9000,Serial Number,SN-1").
 LABEL_LINE = re.compile(
-    r"(?m)^(?P<k>[^\t,:=\r\n]+)(?P<sep>[\t,:=]+ ?)(?P<v>[^\t,\r\n]+)"
+    r"(?m)(?:^|(?<=[\t,]))(?P<k>[^\t,:=\r\n]+)(?P<sep>[\t,:=]+ ?)(?P<v>[^\t,\r\n]+)"
 )
 # <Operator>jsmith</Operator>
 LABEL_ELEMENT = re.compile(r"(<(?P<tag>[\w.:-]+)(?:\s[^<>]*)?>)(?P<v>[^<]+)(</)")
@@ -238,7 +239,7 @@ class Scrubber:
             )
         return out
 
-    def nudge_int(self, token: str) -> str:
+    def nudge_int(self, token: str, salt: int = 0) -> str:
         """A whole number moved by up to self.amount of its value (at least 1), with the
         same sign and leading zeros. 0 stays 0, and a positive number stays positive."""
         m = INTEGER.fullmatch(token)
@@ -248,7 +249,7 @@ class Scrubber:
         value = int(digits)
         if value == 0:
             return token
-        stream = self._stream("int:" + token, 2)
+        stream = self._stream(f"int:{token}#{salt}" if salt else "int:" + token, 2)
         direction = 1 if stream[0] % 2 else -1
         delta = max(1, round(value * self.amount * (0.25 + 0.75 * stream[1] / 255)))
         new = value + direction * delta
@@ -257,7 +258,7 @@ class Scrubber:
         width = len(digits) if digits.startswith("0") else 0
         return sign + str(new).zfill(width)
 
-    def nudge_word(self, token: str) -> str:
+    def nudge_word(self, token: str, salt: int = 0) -> str:
         """A word with a few characters swapped for others of the same kind (digit for
         digit, upper for upper, lower for lower). Length and shape are unchanged."""
         if not self.amount:
@@ -266,7 +267,9 @@ class Scrubber:
         if not positions:
             return token
         count = max(1, round(len(token) * self.amount))
-        stream = self._stream("word:" + token, 2 * count + 2)
+        stream = self._stream(
+            f"word:{token}#{salt}" if salt else "word:" + token, 2 * count + 2
+        )
         chars = list(token)
         for n in range(min(count, len(positions))):
             i = positions[stream[2 * n] % len(positions)]
