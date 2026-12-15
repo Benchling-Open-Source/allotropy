@@ -1,0 +1,388 @@
+{
+    "$asm.manifest": "http://purl.allotrope.org/manifests/pcr/BENCHLING/2023/09/dpcr.manifest",
+    "dPCR aggregate document": {
+        "device system document": {
+            "device identifier": "N/A",
+            "product manufacturer": "Bio-Rad"
+        },
+        "dPCR document": [
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_0",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "GeneA",
+                            "sample document": {
+                                "sample identifier": "007",
+                                "well location identifier": "A01"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 15210,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 124.0,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 1520,
+                                            "unit": "#"
+                                        },
+                                        "data processing document": {
+                                            "fluorescence intensity threshold setting": {
+                                                "value": 3500.0,
+                                                "unit": "(unitless)"
+                                            }
+                                        },
+                                        "negative partition count": {
+                                            "value": 13690,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TargetType": "Ch1Unknown",
+                                "Status": "Manual",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "CopiesPer20uLWell": 2480.0,
+                                "PoissonConfMax": 130.0,
+                                "PoissonConfMin": 118.0
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_1",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "GeneB",
+                            "sample document": {
+                                "sample identifier": "007",
+                                "well location identifier": "A01"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 15210,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 393.0,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 4318,
+                                            "unit": "#"
+                                        },
+                                        "data processing document": {
+                                            "fluorescence intensity threshold setting": {
+                                                "value": 2100.0,
+                                                "unit": "(unitless)"
+                                            }
+                                        },
+                                        "negative partition count": {
+                                            "value": 10892,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TargetType": "Ch2Unknown",
+                                "Status": "Manual",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "CopiesPer20uLWell": 7860.0,
+                                "PoissonConfMax": 405.0,
+                                "PoissonConfMin": 381.0
+                            }
+                        }
+                    ],
+                    "experimental data identifier": "Synthetic plate 1",
+                    "container type": "well plate"
+                }
+            },
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_2",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "GeneA",
+                            "sample document": {
+                                "sample identifier": "NA",
+                                "well location identifier": "B01"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 6204,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": -0.0,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 310,
+                                            "unit": "#"
+                                        },
+                                        "data processing document": {
+                                            "fluorescence intensity threshold setting": {
+                                                "value": 3500.0,
+                                                "unit": "(unitless)"
+                                            }
+                                        },
+                                        "negative partition count": {
+                                            "value": 5894,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "error aggregate document": {
+                                "error document": [
+                                    {
+                                        "error": "No Call",
+                                        "error feature": "number concentration"
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TargetType": "Ch1Unknown",
+                                "Status": "Manual",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)"
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_3",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "GeneB",
+                            "sample document": {
+                                "sample identifier": "NA",
+                                "well location identifier": "B01"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 6204,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": -0.0,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 890,
+                                            "unit": "#"
+                                        },
+                                        "data processing document": {
+                                            "fluorescence intensity threshold setting": {
+                                                "value": 2100.0,
+                                                "unit": "(unitless)"
+                                            }
+                                        },
+                                        "negative partition count": {
+                                            "value": 5314,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "error aggregate document": {
+                                "error document": [
+                                    {
+                                        "error": "No Call",
+                                        "error feature": "number concentration"
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TargetType": "Ch2Unknown",
+                                "Status": "Manual",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)"
+                            }
+                        }
+                    ],
+                    "experimental data identifier": "Synthetic plate 1",
+                    "container type": "well plate"
+                }
+            },
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_4",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "GeneA",
+                            "sample document": {
+                                "sample identifier": "NTC",
+                                "well location identifier": "D01"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 14873,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 0.0,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 0,
+                                            "unit": "#"
+                                        },
+                                        "data processing document": {
+                                            "fluorescence intensity threshold setting": {
+                                                "value": 3500.0,
+                                                "unit": "(unitless)"
+                                            }
+                                        },
+                                        "negative partition count": {
+                                            "value": 14873,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TargetType": "Ch1Unknown",
+                                "Status": "Manual",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "CopiesPer20uLWell": 0.0,
+                                "PoissonConfMax": 0.0,
+                                "PoissonConfMin": 0.0
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_5",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "GeneB",
+                            "sample document": {
+                                "sample identifier": "NTC",
+                                "well location identifier": "D01"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 14873,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 0.158,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 2,
+                                            "unit": "#"
+                                        },
+                                        "data processing document": {
+                                            "fluorescence intensity threshold setting": {
+                                                "value": 2100.0,
+                                                "unit": "(unitless)"
+                                            }
+                                        },
+                                        "negative partition count": {
+                                            "value": 14871,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TargetType": "Ch2Unknown",
+                                "Status": "Manual",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "CopiesPer20uLWell": 3.16,
+                                "PoissonConfMax": 0.377,
+                                "PoissonConfMin": 0.0
+                            }
+                        }
+                    ],
+                    "experimental data identifier": "Synthetic plate 1",
+                    "container type": "well plate"
+                }
+            }
+        ],
+        "data system document": {
+            "file name": "synthetic_v1_7_4_no_call_and_unread_wells.csv",
+            "UNC path": "tests/parsers/biorad_quantasoft/testdata/synthetic_v1_7_4_no_call_and_unread_wells.csv",
+            "software name": "QuantaSoft",
+            "ASM converter name": "allotropy_bio_rad_quantasoft",
+            "ASM converter version": "0.1.152"
+        }
+    }
+}

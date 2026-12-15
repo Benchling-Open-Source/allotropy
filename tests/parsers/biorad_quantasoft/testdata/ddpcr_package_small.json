@@ -1,0 +1,693 @@
+{
+    "$asm.manifest": "http://purl.allotrope.org/manifests/pcr/BENCHLING/2023/09/dpcr.manifest",
+    "dPCR aggregate document": {
+        "device system document": {
+            "device identifier": "N/A",
+            "product manufacturer": "Bio-Rad"
+        },
+        "dPCR document": [
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_0",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "Consensus_FAM",
+                            "sample document": {
+                                "sample identifier": "Dean",
+                                "well location identifier": "A01"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 15820,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 141.0,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 1901,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 13919,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TypeAssay": "Ch1Unknown",
+                                "Status": "Manual",
+                                "PoissonConfMax": 147.0,
+                                "PoissonConfMin": 134.0,
+                                "Ch1+Ch2+": 1897.0,
+                                "Ch1+Ch2-": 4.0,
+                                "Ch1-Ch2+": 81.0,
+                                "Ch1-Ch2-": 13838.0,
+                                "Linkage": 140.0,
+                                "Ratio": 0.958,
+                                "PoissonRatioMax": 0.958,
+                                "PoissonRatioMin": 0.898,
+                                "FractionalAbundance": 48.9,
+                                "PoissonFractionalAbundanceMax": 48.9,
+                                "PoissonFractionalAbundanceMin": 47.4,
+                                "ReferenceAssayNumber": 1.0,
+                                "TargetAssayNumber": 1.0,
+                                "MeanAmplitudeofPositives": 8829.6,
+                                "MeanAmplitudeofNegatives": 1321.3,
+                                "MeanAmplitudeTotal": 2223.5
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_5",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "WTspecific_HEX",
+                            "sample document": {
+                                "sample identifier": "Dean",
+                                "well location identifier": "A01"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 15820,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 147.0,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 1978,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 13842,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TypeAssay": "Ch2Unknown",
+                                "Status": "Manual",
+                                "PoissonConfMax": 153.0,
+                                "PoissonConfMin": 140.0,
+                                "Ch1+Ch2+": 1897.0,
+                                "Ch1+Ch2-": 4.0,
+                                "Ch1-Ch2+": 81.0,
+                                "Ch1-Ch2-": 13838.0,
+                                "Linkage": 140.0,
+                                "Ratio": 0.958,
+                                "PoissonRatioMax": 0.958,
+                                "PoissonRatioMin": 0.898,
+                                "FractionalAbundance": 48.9,
+                                "PoissonFractionalAbundanceMax": 48.9,
+                                "PoissonFractionalAbundanceMin": 47.4,
+                                "ReferenceAssayNumber": 1.0,
+                                "TargetAssayNumber": 1.0,
+                                "MeanAmplitudeofPositives": 6197.4,
+                                "MeanAmplitudeofNegatives": 1343.9,
+                                "MeanAmplitudeTotal": 1950.7
+                            }
+                        }
+                    ],
+                    "container type": "well plate"
+                }
+            },
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_1",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "Consensus_FAM",
+                            "sample document": {
+                                "sample identifier": "Dave",
+                                "well location identifier": "A05"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 13165,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 146.0,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 1638,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 11527,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TypeAssay": "Ch1Unknown",
+                                "Status": "Manual",
+                                "PoissonConfMax": 153.0,
+                                "PoissonConfMin": 139.0,
+                                "Ch1+Ch2+": 1262.0,
+                                "Ch1+Ch2-": 376.0,
+                                "Ch1-Ch2+": 87.0,
+                                "Ch1-Ch2-": 11440.0,
+                                "Linkage": 110.0,
+                                "Ratio": 1.23,
+                                "PoissonRatioMax": 1.23,
+                                "PoissonRatioMin": 1.14,
+                                "FractionalAbundance": 55.1,
+                                "PoissonFractionalAbundanceMax": 55.1,
+                                "PoissonFractionalAbundanceMin": 53.4,
+                                "ReferenceAssayNumber": 1.0,
+                                "TargetAssayNumber": 1.0,
+                                "MeanAmplitudeofPositives": 8753.9,
+                                "MeanAmplitudeofNegatives": 1425.4,
+                                "MeanAmplitudeTotal": 2337.2
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_6",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "WTspecific_HEX",
+                            "sample document": {
+                                "sample identifier": "Dave",
+                                "well location identifier": "A05"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 13165,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 119.0,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 1349,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 11816,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TypeAssay": "Ch2Unknown",
+                                "Status": "Manual",
+                                "PoissonConfMax": 125.0,
+                                "PoissonConfMin": 112.0,
+                                "Ch1+Ch2+": 1262.0,
+                                "Ch1+Ch2-": 376.0,
+                                "Ch1-Ch2+": 87.0,
+                                "Ch1-Ch2-": 11440.0,
+                                "Linkage": 110.0,
+                                "Ratio": 1.23,
+                                "PoissonRatioMax": 1.23,
+                                "PoissonRatioMin": 1.14,
+                                "FractionalAbundance": 55.1,
+                                "PoissonFractionalAbundanceMax": 55.1,
+                                "PoissonFractionalAbundanceMin": 53.4,
+                                "ReferenceAssayNumber": 1.0,
+                                "TargetAssayNumber": 1.0,
+                                "MeanAmplitudeofPositives": 6104.9,
+                                "MeanAmplitudeofNegatives": 1466.0,
+                                "MeanAmplitudeTotal": 1941.3
+                            }
+                        }
+                    ],
+                    "container type": "well plate"
+                }
+            },
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_2",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "Consensus_FAM",
+                            "sample document": {
+                                "sample identifier": "Mike",
+                                "well location identifier": "C01"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 14256,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 104.0,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 1286,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 12970,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TypeAssay": "Ch1Unknown",
+                                "Status": "Manual",
+                                "PoissonConfMax": 110.0,
+                                "PoissonConfMin": 98.2,
+                                "Ch1+Ch2+": 1283.0,
+                                "Ch1+Ch2-": 3.0,
+                                "Ch1-Ch2+": 30.0,
+                                "Ch1-Ch2-": 12940.0,
+                                "Linkage": 104.0,
+                                "Ratio": 0.978,
+                                "PoissonRatioMax": 0.978,
+                                "PoissonRatioMin": 0.903,
+                                "FractionalAbundance": 49.5,
+                                "PoissonFractionalAbundanceMax": 49.5,
+                                "PoissonFractionalAbundanceMin": 47.5,
+                                "ReferenceAssayNumber": 1.0,
+                                "TargetAssayNumber": 1.0,
+                                "MeanAmplitudeofPositives": 8952.0,
+                                "MeanAmplitudeofNegatives": 1230.1,
+                                "MeanAmplitudeTotal": 1926.6
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_7",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "WTspecific_HEX",
+                            "sample document": {
+                                "sample identifier": "Mike",
+                                "well location identifier": "C01"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 14256,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 106.0,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 1313,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 12943,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TypeAssay": "Ch2Unknown",
+                                "Status": "Manual",
+                                "PoissonConfMax": 112.0,
+                                "PoissonConfMin": 100.0,
+                                "Ch1+Ch2+": 1283.0,
+                                "Ch1+Ch2-": 3.0,
+                                "Ch1-Ch2+": 30.0,
+                                "Ch1-Ch2-": 12940.0,
+                                "Linkage": 104.0,
+                                "Ratio": 0.978,
+                                "PoissonRatioMax": 0.978,
+                                "PoissonRatioMin": 0.903,
+                                "FractionalAbundance": 49.5,
+                                "PoissonFractionalAbundanceMax": 49.5,
+                                "PoissonFractionalAbundanceMin": 47.5,
+                                "ReferenceAssayNumber": 1.0,
+                                "TargetAssayNumber": 1.0,
+                                "MeanAmplitudeofPositives": 6431.1,
+                                "MeanAmplitudeofNegatives": 1317.4,
+                                "MeanAmplitudeTotal": 1788.3
+                            }
+                        }
+                    ],
+                    "container type": "well plate"
+                }
+            },
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_3",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "Consensus_FAM",
+                            "sample document": {
+                                "sample identifier": "Emily",
+                                "well location identifier": "C05"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 14109,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 7.03,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 90,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 14019,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TypeAssay": "Ch1Unknown",
+                                "Status": "Manual",
+                                "PoissonConfMax": 8.59,
+                                "PoissonConfMin": 5.67,
+                                "Ch1+Ch2+": 79.0,
+                                "Ch1+Ch2-": 11.0,
+                                "Ch1-Ch2+": 32.0,
+                                "Ch1-Ch2-": 13987.0,
+                                "Linkage": 6.17,
+                                "Ratio": 0.81,
+                                "PoissonRatioMax": 0.81,
+                                "PoissonRatioMin": 0.584,
+                                "FractionalAbundance": 44.8,
+                                "PoissonFractionalAbundanceMax": 44.8,
+                                "PoissonFractionalAbundanceMin": 37.9,
+                                "ReferenceAssayNumber": 1.0,
+                                "TargetAssayNumber": 1.0,
+                                "MeanAmplitudeofPositives": 8389.2,
+                                "MeanAmplitudeofNegatives": 1494.6,
+                                "MeanAmplitudeTotal": 1538.6
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_8",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "WTspecific_HEX",
+                            "sample document": {
+                                "sample identifier": "Emily",
+                                "well location identifier": "C05"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 14109,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 8.68,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 111,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 13998,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TypeAssay": "Ch2Unknown",
+                                "Status": "Manual",
+                                "PoissonConfMax": 10.3,
+                                "PoissonConfMin": 7.07,
+                                "Ch1+Ch2+": 79.0,
+                                "Ch1+Ch2-": 11.0,
+                                "Ch1-Ch2+": 32.0,
+                                "Ch1-Ch2-": 13987.0,
+                                "Linkage": 6.17,
+                                "Ratio": 0.81,
+                                "PoissonRatioMax": 0.81,
+                                "PoissonRatioMin": 0.584,
+                                "FractionalAbundance": 44.8,
+                                "PoissonFractionalAbundanceMax": 44.8,
+                                "PoissonFractionalAbundanceMin": 37.9,
+                                "ReferenceAssayNumber": 1.0,
+                                "TargetAssayNumber": 1.0,
+                                "MeanAmplitudeofPositives": 5565.2,
+                                "MeanAmplitudeofNegatives": 1751.1,
+                                "MeanAmplitudeTotal": 1781.1
+                            }
+                        }
+                    ],
+                    "container type": "well plate"
+                }
+            },
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_4",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "Consensus_FAM",
+                            "sample document": {
+                                "sample identifier": "Mary",
+                                "well location identifier": "F05"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 15377,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 81.4,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 1098,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 14279,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TypeAssay": "Ch1Unknown",
+                                "Status": "Manual",
+                                "PoissonConfMax": 86.2,
+                                "PoissonConfMin": 76.6,
+                                "Ch1+Ch2+": 882.0,
+                                "Ch1+Ch2-": 216.0,
+                                "Ch1-Ch2+": 47.0,
+                                "Ch1-Ch2-": 14232.0,
+                                "Linkage": 64.9,
+                                "Ratio": 1.19,
+                                "PoissonRatioMax": 1.19,
+                                "PoissonRatioMin": 1.08,
+                                "FractionalAbundance": 54.3,
+                                "PoissonFractionalAbundanceMax": 54.3,
+                                "PoissonFractionalAbundanceMin": 52.1,
+                                "ReferenceAssayNumber": 1.0,
+                                "TargetAssayNumber": 1.0,
+                                "MeanAmplitudeofPositives": 8860.2,
+                                "MeanAmplitudeofNegatives": 1320.5,
+                                "MeanAmplitudeTotal": 1858.9
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_9",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "WTspecific_HEX",
+                            "sample document": {
+                                "sample identifier": "Mary",
+                                "well location identifier": "F05"
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 15377,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 68.5,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 929,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 14448,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "ExptType": "Absolute Quantification",
+                                "TypeAssay": "Ch2Unknown",
+                                "Status": "Manual",
+                                "PoissonConfMax": 72.9,
+                                "PoissonConfMin": 64.1,
+                                "Ch1+Ch2+": 882.0,
+                                "Ch1+Ch2-": 216.0,
+                                "Ch1-Ch2+": 47.0,
+                                "Ch1-Ch2-": 14232.0,
+                                "Linkage": 64.9,
+                                "Ratio": 1.19,
+                                "PoissonRatioMax": 1.19,
+                                "PoissonRatioMin": 1.08,
+                                "FractionalAbundance": 54.3,
+                                "PoissonFractionalAbundanceMax": 54.3,
+                                "PoissonFractionalAbundanceMin": 52.1,
+                                "ReferenceAssayNumber": 1.0,
+                                "TargetAssayNumber": 1.0,
+                                "MeanAmplitudeofPositives": 6326.7,
+                                "MeanAmplitudeofNegatives": 1382.2,
+                                "MeanAmplitudeTotal": 1680.9
+                            }
+                        }
+                    ],
+                    "container type": "well plate"
+                }
+            }
+        ],
+        "data system document": {
+            "file name": "ddpcr_package_small.csv",
+            "UNC path": "tests/parsers/biorad_quantasoft/testdata/ddpcr_package_small.csv",
+            "software name": "QuantaSoft",
+            "ASM converter name": "allotropy_bio_rad_quantasoft",
+            "ASM converter version": "0.1.152"
+        }
+    }
+}
