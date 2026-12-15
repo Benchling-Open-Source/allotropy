@@ -135,6 +135,7 @@ dependencies = [
 fix = "hatch run lint:fmt {args:}"
 lint = "hatch run lint:all {args:}"
 test = "hatch run test:test {args:}"
+anonymize = "python -m allotropy.anonymize {args:}"
 
 [tool.hatch.envs.viz]
 extra-dependencies = [

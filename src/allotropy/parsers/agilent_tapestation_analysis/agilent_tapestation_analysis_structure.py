@@ -37,6 +37,7 @@ from allotropy.parsers.utils.uuids import random_uuid_str
 from allotropy.parsers.utils.values import try_float_or_none
 from allotropy.parsers.utils.xml import (
     get_element_from_xml,
+    get_float_from_xml,
     get_float_from_xml_or_none,
     get_val_from_xml,
     get_val_from_xml_or_none,
@@ -185,7 +186,7 @@ def _create_measurement(
     for idx, region_element in enumerate(
         sorted(
             region_elements,
-            key=lambda region: get_val_from_xml(region, "From"),
+            key=lambda region: get_float_from_xml(region, "From"),
         ),
         start=1,
     ):
