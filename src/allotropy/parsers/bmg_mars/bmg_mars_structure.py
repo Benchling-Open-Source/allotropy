@@ -105,6 +105,8 @@ class Header:
         ).group(0)
 
         # iterate over filter formats, to parse Ex/Em
+        wavelength: float | None = None
+        excitation_wavelength: float | None = None
         for _, (pattern, handler) in Header.FILTER_FORMATS.items():
             match = re.match(pattern, raw_data_line)
             if match:
