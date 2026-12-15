@@ -54,6 +54,19 @@ class Title:
         )
 
 
+def _dilution_ratio_to_factor(ratio: str) -> float | None:
+    # The dilution is written as a ratio such as "1:6". "1:1" is an undiluted sample, so
+    # the dilution factor is the second number divided by the first.
+    first, separator, second = ratio.partition(":")
+    if not separator:
+        return try_float_or_none(ratio)
+    sample_parts = try_float_or_none(first)
+    total_parts = try_float_or_none(second)
+    if not sample_parts or total_parts is None:
+        return None
+    return total_parts / sample_parts
+
+
 @dataclass(frozen=True)
 class Sample:
     identifier: str
@@ -86,8 +99,6 @@ class Sample:
     @classmethod
     def create(cls, units: SeriesData, data: SeriesData) -> Sample:
         cell_density_dilution = data.get(str, "Cell Density Dilution", "")
-        if cell_density_dilution:
-            cell_density_dilution = cell_density_dilution.split(":")[0]
 
         unused_keys = {
             "Operator",
@@ -132,7 +143,9 @@ class Sample:
             cell_type_processing_method=data.get(str, "Cell Type")
             if cell_density_dilution
             else None,
-            cell_density_dilution_factor=try_float_or_none(str(cell_density_dilution)),
+            cell_density_dilution_factor=_dilution_ratio_to_factor(
+                cell_density_dilution
+            ),
             device_control_custom_info=data.get_custom_keys(
                 {
                     "Sparging O2%",
