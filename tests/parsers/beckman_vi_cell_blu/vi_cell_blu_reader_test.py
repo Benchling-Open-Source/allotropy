@@ -1,3 +1,4 @@
+from io import BytesIO
 from pathlib import Path
 
 import pytest
@@ -23,7 +24,7 @@ def test_read_keeps_leading_zeros_in_sample_id(
     contents = (TESTDATA / file_name).read_text(encoding="utf-8")
     assert old_id in contents
     named_file_contents = NamedFileContents(
-        contents=contents.replace(old_id, new_id).encode(),
+        contents=BytesIO(contents.replace(old_id, new_id).encode()),
         original_file_path=file_name,
     )
     data = ViCellBluReader.read(named_file_contents)
