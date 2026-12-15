@@ -36,7 +36,11 @@ class NucleoviewReader:
                 raise last_error
 
         try:
-            df = df[:-1].dropna(axis="index", how="all").T
+            # The semicolon export ends with a "//[checksum]" line. Drop it by its marker
+            # rather than dropping the last line, since the tab export has no such line
+            # and its last line holds a value.
+            df = df[~df.index.astype(str).str.startswith("//")]
+            df = df.dropna(axis="index", how="all").T
         except KeyError as e:
             msg = f"Error processing CSV data structure. The file may be corrupted or have an invalid format: {e}"
             raise AllotropeParsingError(msg) from e
