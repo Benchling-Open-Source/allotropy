@@ -1,0 +1,954 @@
+{
+    "$asm.manifest": "http://purl.allotrope.org/manifests/pcr/BENCHLING/2023/09/dpcr.manifest",
+    "dPCR aggregate document": {
+        "device system document": {
+            "device identifier": "N/A",
+            "product manufacturer": "Bio-Rad"
+        },
+        "dPCR document": [
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_0",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "1",
+                            "sample document": {
+                                "sample identifier": "SMN2 Control 2 copies",
+                                "sample role type": "Control Sample Role",
+                                "well location identifier": "A01",
+                                "custom information document": {
+                                    "sample type": "PosCtrl"
+                                }
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A",
+                                        "reporter dye setting": "FAM"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 20486,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 898.375854492188,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 10940,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 9546,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "Status": "OK",
+                                "Experiment": "DQ",
+                                "TargetType": "Unknown",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "Copies/20μLWell": 17967.517578125,
+                                "PoissonConfMax": 915.750244140625,
+                                "PoissonConfMin": 881.25439453125,
+                                "Copies/uL linked molecules": 13.280726377593,
+                                "CNV": 1.97360336780548,
+                                "PoissonCNVMax": 2.02708913553898,
+                                "PoissonCNVMin": 1.92011764189394,
+                                "ReferenceCopies": 2.0,
+                                "ReferenceUsed": 2.0,
+                                "Ratio": 0.986801694358231,
+                                "PoissonRatioMax": 1.01354456776949,
+                                "PoissonRatioMin": 0.960058820946972,
+                                "Fractional Abundance": 49.667850453338,
+                                "PoissonFractionalAbundanceMax": 50.3453344255256,
+                                "PoissonFractionalAbundanceMin": 48.9903664811503,
+                                "MeanAmplitudeOfPositives": 9014.59728104558,
+                                "MeanAmplitudeOfNegatives": 2164.14522275159,
+                                "MeanAmplitudeTotal": 5822.44579473911,
+                                "PoissonConfidenceMax68": 907.208251953125,
+                                "PoissonConfidenceMin68": 889.609252929688,
+                                "PoissonCNVMax68": 2.00089064689391,
+                                "PoissonCNVMin68": 1.94631613053901,
+                                "PoissonRatioMax68": 1.00044532344696,
+                                "PoissonRatioMin68": 0.973158065269507,
+                                "PoissonFractionalAbundanceMax68": 50.0134879578775,
+                                "PoissonFractionalAbundanceMin68": 49.3222129487985,
+                                "TiltCorrected": "No",
+                                "Ch1+Ch2+": 5944.0,
+                                "Ch1+Ch2-": 4996.0,
+                                "Ch1-Ch2+": 5093.0,
+                                "Ch1-Ch2-": 4453.0
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_1",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "2",
+                            "sample document": {
+                                "sample identifier": "SMN2 Control 2 copies",
+                                "sample role type": "Control Sample Role",
+                                "well location identifier": "A01",
+                                "custom information document": {
+                                    "sample type": "PosCtrl"
+                                }
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A",
+                                        "reporter dye setting": "HEX"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 20486,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 910.391479492188,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 11037,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 9449,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "Status": "OK",
+                                "Experiment": "DQ",
+                                "TargetType": "Reference",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "Copies/20μLWell": 18207.830078125,
+                                "PoissonConfMax": 927.933349609375,
+                                "PoissonConfMin": 893.107421875,
+                                "Copies/uL linked molecules": 13.280726377593,
+                                "MeanAmplitudeOfPositives": 5996.58216361726,
+                                "MeanAmplitudeOfNegatives": 1301.02763151762,
+                                "MeanAmplitudeTotal": 3830.79602802176,
+                                "PoissonConfidenceMax68": 919.308776855469,
+                                "PoissonConfidenceMin68": 901.541320800781,
+                                "TiltCorrected": "No",
+                                "Ch1+Ch2+": 5944.0,
+                                "Ch1+Ch2-": 4996.0,
+                                "Ch1-Ch2+": 5093.0,
+                                "Ch1-Ch2-": 4453.0
+                            }
+                        }
+                    ],
+                    "container type": "well plate"
+                }
+            },
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_2",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "1",
+                            "sample document": {
+                                "sample identifier": "SMN2 Control 4 copies",
+                                "sample role type": "Control Sample Role",
+                                "well location identifier": "A02",
+                                "custom information document": {
+                                    "sample type": "PosCtrl"
+                                }
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A",
+                                        "reporter dye setting": "FAM"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 19626,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 1791.92456054688,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 15347,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 4279,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "Status": "OK",
+                                "Experiment": "DQ",
+                                "TargetType": "Unknown",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "Copies/20μLWell": 35838.4921875,
+                                "PoissonConfMax": 1823.51672363281,
+                                "PoissonConfMin": 1761.15856933594,
+                                "Copies/uL linked molecules": 16.219579324103,
+                                "CNV": 3.97997879981995,
+                                "PoissonCNVMax": 4.08429664999751,
+                                "PoissonCNVMin": 3.87566075882741,
+                                "ReferenceCopies": 2.0,
+                                "ReferenceUsed": 2.0,
+                                "Ratio": 1.98998935220623,
+                                "PoissonRatioMax": 2.04214832499875,
+                                "PoissonRatioMin": 1.93783037941371,
+                                "Fractional Abundance": 66.5550648445578,
+                                "PoissonFractionalAbundanceMax": 67.1384961740149,
+                                "PoissonFractionalAbundanceMin": 65.9716335151006,
+                                "MeanAmplitudeOfPositives": 10059.641389063,
+                                "MeanAmplitudeOfNegatives": 2207.94314510295,
+                                "MeanAmplitudeTotal": 8347.75833668831,
+                                "PoissonConfidenceMax68": 1807.93701171875,
+                                "PoissonConfidenceMin68": 1776.12707519531,
+                                "PoissonCNVMax68": 4.03319646609073,
+                                "PoissonCNVMin68": 3.92676094273419,
+                                "PoissonRatioMax68": 2.01659823304536,
+                                "PoissonRatioMin68": 1.96338047136709,
+                                "PoissonFractionalAbundanceMax68": 66.8527021232883,
+                                "PoissonFractionalAbundanceMin68": 66.2574275658273,
+                                "TiltCorrected": "No",
+                                "Ch1+Ch2+": 8236.0,
+                                "Ch1+Ch2-": 7111.0,
+                                "Ch1-Ch2+": 2261.0,
+                                "Ch1-Ch2-": 2018.0
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_3",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "2",
+                            "sample document": {
+                                "sample identifier": "SMN2 Control 4 copies",
+                                "sample role type": "Control Sample Role",
+                                "well location identifier": "A02",
+                                "custom information document": {
+                                    "sample type": "PosCtrl"
+                                }
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A",
+                                        "reporter dye setting": "HEX"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 19626,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 900.469421386719,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 10497,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 9129,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "Status": "OK",
+                                "Experiment": "DQ",
+                                "TargetType": "Reference",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "Copies/20μLWell": 18009.388671875,
+                                "PoissonConfMax": 918.253051757813,
+                                "PoissonConfMin": 882.950622558594,
+                                "Copies/uL linked molecules": 16.219579324103,
+                                "MeanAmplitudeOfPositives": 6053.6638240111,
+                                "MeanAmplitudeOfNegatives": 1347.8952310984,
+                                "MeanAmplitudeTotal": 3864.78369129429,
+                                "PoissonConfidenceMax68": 909.509155273438,
+                                "PoissonConfidenceMin68": 891.498718261719,
+                                "TiltCorrected": "No",
+                                "Ch1+Ch2+": 8236.0,
+                                "Ch1+Ch2-": 7111.0,
+                                "Ch1-Ch2+": 2261.0,
+                                "Ch1-Ch2-": 2018.0
+                            }
+                        }
+                    ],
+                    "container type": "well plate"
+                }
+            },
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_4",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "1",
+                            "sample document": {
+                                "sample identifier": "SMN2 Control 2 copies",
+                                "sample role type": "Control Sample Role",
+                                "well location identifier": "B01",
+                                "custom information document": {
+                                    "sample type": "PosCtrl"
+                                }
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A",
+                                        "reporter dye setting": "FAM"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 19679,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 926.413818359375,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 10725,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 8954,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "Status": "OK",
+                                "Experiment": "DQ",
+                                "TargetType": "Unknown",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "Copies/20μLWell": 18528.27734375,
+                                "PoissonConfMax": 944.54248046875,
+                                "PoissonConfMin": 908.560180664063,
+                                "Copies/uL linked molecules": 20.5827893065624,
+                                "CNV": 2.0,
+                                "PoissonCNVMax": 2.05492864568804,
+                                "PoissonCNVMin": 1.94507135431196,
+                                "ReferenceCopies": 2.0,
+                                "ReferenceUsed": 2.0,
+                                "Ratio": 1.0,
+                                "PoissonRatioMax": 1.02746432284402,
+                                "PoissonRatioMin": 0.972535677155981,
+                                "Fractional Abundance": 50.0,
+                                "PoissonFractionalAbundanceMax": 50.6866080711005,
+                                "PoissonFractionalAbundanceMin": 49.3133919288995,
+                                "MeanAmplitudeOfPositives": 8946.77994386473,
+                                "MeanAmplitudeOfNegatives": 2163.6320668677,
+                                "MeanAmplitudeTotal": 5860.42870189962,
+                                "PoissonConfidenceMax68": 935.628173828125,
+                                "PoissonConfidenceMin68": 917.270935058594,
+                                "PoissonCNVMax68": 2.02802317444009,
+                                "PoissonCNVMin68": 1.97197682555991,
+                                "PoissonRatioMax68": 1.01401158722004,
+                                "PoissonRatioMin68": 0.985988412779956,
+                                "PoissonFractionalAbundanceMax68": 50.3502896805011,
+                                "PoissonFractionalAbundanceMin68": 49.6497103194989,
+                                "TiltCorrected": "No",
+                                "Ch1+Ch2+": 5917.0,
+                                "Ch1+Ch2-": 4808.0,
+                                "Ch1-Ch2+": 4808.0,
+                                "Ch1-Ch2-": 4146.0
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_5",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "2",
+                            "sample document": {
+                                "sample identifier": "SMN2 Control 2 copies",
+                                "sample role type": "Control Sample Role",
+                                "well location identifier": "B01",
+                                "custom information document": {
+                                    "sample type": "PosCtrl"
+                                }
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A",
+                                        "reporter dye setting": "HEX"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 19679,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 926.413818359375,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 10725,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 8954,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "Status": "OK",
+                                "Experiment": "DQ",
+                                "TargetType": "Reference",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "Copies/20μLWell": 18528.27734375,
+                                "PoissonConfMax": 944.54248046875,
+                                "PoissonConfMin": 908.560180664063,
+                                "Copies/uL linked molecules": 20.5827893065624,
+                                "MeanAmplitudeOfPositives": 5964.4801033927,
+                                "MeanAmplitudeOfNegatives": 1293.77940030212,
+                                "MeanAmplitudeTotal": 3839.29822954377,
+                                "PoissonConfidenceMax68": 935.628173828125,
+                                "PoissonConfidenceMin68": 917.270935058594,
+                                "TiltCorrected": "No",
+                                "Ch1+Ch2+": 5917.0,
+                                "Ch1+Ch2-": 4808.0,
+                                "Ch1-Ch2+": 4808.0,
+                                "Ch1-Ch2-": 4146.0
+                            }
+                        }
+                    ],
+                    "container type": "well plate"
+                }
+            },
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_6",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "1",
+                            "sample document": {
+                                "sample identifier": "SMN2 Control 4 copies",
+                                "sample role type": "Control Sample Role",
+                                "well location identifier": "B02",
+                                "custom information document": {
+                                    "sample type": "PosCtrl"
+                                }
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A",
+                                        "reporter dye setting": "FAM"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 20206,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 1816.60461425781,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 15892,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 4314,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "Status": "OK",
+                                "Experiment": "DQ",
+                                "TargetType": "Unknown",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "Copies/20μLWell": 36332.09375,
+                                "PoissonConfMax": 1848.15893554688,
+                                "PoissonConfMin": 1785.87475585938,
+                                "Copies/uL linked molecules": 0.0,
+                                "CNV": 4.04502630233765,
+                                "PoissonCNVMax": 4.14954443972924,
+                                "PoissonCNVMin": 3.94050790746844,
+                                "ReferenceCopies": 2.0,
+                                "ReferenceUsed": 2.0,
+                                "Ratio": 2.02251308679942,
+                                "PoissonRatioMax": 2.07477221986462,
+                                "PoissonRatioMin": 1.97025395373422,
+                                "Fractional Abundance": 66.9149488759066,
+                                "PoissonFractionalAbundanceMax": 67.4869881159398,
+                                "PoissonFractionalAbundanceMin": 66.3429096358735,
+                                "MeanAmplitudeOfPositives": 9890.79118823789,
+                                "MeanAmplitudeOfNegatives": 2197.660100959,
+                                "MeanAmplitudeTotal": 8248.30046713915,
+                                "PoissonConfidenceMax68": 1832.59802246094,
+                                "PoissonConfidenceMin68": 1800.82580566406,
+                                "PoissonCNVMax68": 4.09834610138835,
+                                "PoissonCNVMin68": 3.99170624580933,
+                                "PoissonRatioMax68": 2.04917305069418,
+                                "PoissonRatioMin68": 1.99585312290466,
+                                "PoissonFractionalAbundanceMax68": 67.206774334753,
+                                "PoissonFractionalAbundanceMin68": 66.6231234170602,
+                                "TiltCorrected": "No",
+                                "Ch1+Ch2+": 8440.0,
+                                "Ch1+Ch2-": 7452.0,
+                                "Ch1-Ch2+": 2349.0,
+                                "Ch1-Ch2-": 1965.0
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_7",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "2",
+                            "sample document": {
+                                "sample identifier": "SMN2 Control 4 copies",
+                                "sample role type": "Control Sample Role",
+                                "well location identifier": "B02",
+                                "custom information document": {
+                                    "sample type": "PosCtrl"
+                                }
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A",
+                                        "reporter dye setting": "HEX"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 20206,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 898.191772460938,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 10789,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 9417,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "Status": "OK",
+                                "Experiment": "DQ",
+                                "TargetType": "Reference",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "Copies/20μLWell": 17963.8359375,
+                                "PoissonConfMax": 915.684448242188,
+                                "PoissonConfMin": 880.955383300781,
+                                "Copies/uL linked molecules": 0.0,
+                                "MeanAmplitudeOfPositives": 5982.94297550239,
+                                "MeanAmplitudeOfNegatives": 1333.0380766432,
+                                "MeanAmplitudeTotal": 3815.8562471763,
+                                "PoissonConfidenceMax68": 907.084045410156,
+                                "PoissonConfidenceMin68": 889.366149902344,
+                                "TiltCorrected": "No",
+                                "Ch1+Ch2+": 8440.0,
+                                "Ch1+Ch2-": 7452.0,
+                                "Ch1-Ch2+": 2349.0,
+                                "Ch1-Ch2-": 1965.0
+                            }
+                        }
+                    ],
+                    "container type": "well plate"
+                }
+            },
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_8",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "1",
+                            "sample document": {
+                                "sample identifier": "SMN2 Control 2 copies",
+                                "sample role type": "Control Sample Role",
+                                "well location identifier": "C01",
+                                "custom information document": {
+                                    "sample type": "PosCtrl"
+                                }
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A",
+                                        "reporter dye setting": "FAM"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 18607,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 909.477111816406,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 10018,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 8589,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "Status": "OK",
+                                "Experiment": "DQ",
+                                "TargetType": "Unknown",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "Copies/20μLWell": 18189.54296875,
+                                "PoissonConfMax": 927.876770019531,
+                                "PoissonConfMin": 891.360778808594,
+                                "Copies/uL linked molecules": 2.57506137612816,
+                                "CNV": 2.00301504135132,
+                                "PoissonCNVMax": 2.05989406071099,
+                                "PoissonCNVMin": 1.94613587091358,
+                                "ReferenceCopies": 2.0,
+                                "ReferenceUsed": 2.0,
+                                "Ratio": 1.00150748290614,
+                                "PoissonRatioMax": 1.0299470303555,
+                                "PoissonRatioMin": 0.973067935456789,
+                                "Fractional Abundance": 50.0376586877396,
+                                "PoissonFractionalAbundanceMax": 50.7475767812596,
+                                "PoissonFractionalAbundanceMin": 49.3277405942195,
+                                "MeanAmplitudeOfPositives": 8993.12541141765,
+                                "MeanAmplitudeOfNegatives": 2186.00993307551,
+                                "MeanAmplitudeTotal": 5850.95768725574,
+                                "PoissonConfidenceMax68": 918.828735351563,
+                                "PoissonConfidenceMin68": 900.199157714844,
+                                "PoissonCNVMax68": 2.03203321639213,
+                                "PoissonCNVMin68": 1.97399671523244,
+                                "PoissonRatioMax68": 1.01601660819606,
+                                "PoissonRatioMin68": 0.986998357616221,
+                                "PoissonFractionalAbundanceMax68": 50.399840631134,
+                                "PoissonFractionalAbundanceMin68": 49.6754767443451,
+                                "TiltCorrected": "No",
+                                "Ch1+Ch2+": 5397.0,
+                                "Ch1+Ch2-": 4621.0,
+                                "Ch1-Ch2+": 4611.0,
+                                "Ch1-Ch2-": 3978.0
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_9",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "2",
+                            "sample document": {
+                                "sample identifier": "SMN2 Control 2 copies",
+                                "sample role type": "Control Sample Role",
+                                "well location identifier": "C01",
+                                "custom information document": {
+                                    "sample type": "PosCtrl"
+                                }
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A",
+                                        "reporter dye setting": "HEX"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 18607,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 908.108154296875,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 10008,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 8599,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "Status": "OK",
+                                "Experiment": "DQ",
+                                "TargetType": "Reference",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "Copies/20μLWell": 18162.1640625,
+                                "PoissonConfMax": 926.48779296875,
+                                "PoissonConfMin": 890.011291503906,
+                                "Copies/uL linked molecules": 2.57506137612816,
+                                "MeanAmplitudeOfPositives": 6003.05771554631,
+                                "MeanAmplitudeOfNegatives": 1302.91926034732,
+                                "MeanAmplitudeTotal": 3830.94557623013,
+                                "PoissonConfidenceMax68": 917.449584960938,
+                                "PoissonConfidenceMin68": 898.840270996094,
+                                "TiltCorrected": "No",
+                                "Ch1+Ch2+": 5397.0,
+                                "Ch1+Ch2-": 4621.0,
+                                "Ch1-Ch2+": 4611.0,
+                                "Ch1-Ch2-": 3978.0
+                            }
+                        }
+                    ],
+                    "container type": "well plate"
+                }
+            },
+            {
+                "measurement aggregate document": {
+                    "plate well count": {
+                        "value": 96,
+                        "unit": "#"
+                    },
+                    "measurement document": [
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_10",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "1",
+                            "sample document": {
+                                "sample identifier": "SMN2 Control 4 copies",
+                                "sample role type": "Control Sample Role",
+                                "well location identifier": "C02",
+                                "custom information document": {
+                                    "sample type": "PosCtrl"
+                                }
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A",
+                                        "reporter dye setting": "FAM"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 18701,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 1743.68078613281,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 14453,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 4248,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "Status": "OK",
+                                "Experiment": "DQ",
+                                "TargetType": "Unknown",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "Copies/20μLWell": 34873.6171875,
+                                "PoissonConfMax": 1775.20153808594,
+                                "PoissonConfMin": 1712.98266601563,
+                                "Copies/uL linked molecules": 9.74368167116553,
+                                "CNV": 3.99877977371216,
+                                "PoissonCNVMax": 4.10675228599059,
+                                "PoissonCNVMin": 3.89080716563348,
+                                "ReferenceCopies": 2.0,
+                                "ReferenceUsed": 2.0,
+                                "Ratio": 1.99938986290602,
+                                "PoissonRatioMax": 2.05337614299529,
+                                "PoissonRatioMin": 1.94540358281674,
+                                "Fractional Abundance": 66.6598859865743,
+                                "PoissonFractionalAbundanceMax": 67.2599776104065,
+                                "PoissonFractionalAbundanceMin": 66.059794362742,
+                                "MeanAmplitudeOfPositives": 9934.60330714347,
+                                "MeanAmplitudeOfNegatives": 2224.45667868864,
+                                "MeanAmplitudeTotal": 8183.21552693513,
+                                "PoissonConfidenceMax68": 1759.6572265625,
+                                "PoissonConfidenceMin68": 1727.91845703125,
+                                "PoissonCNVMax68": 4.05386182337854,
+                                "PoissonCNVMin68": 3.94369762824553,
+                                "PoissonRatioMax68": 2.02693091168927,
+                                "PoissonRatioMin68": 1.97184881412276,
+                                "PoissonFractionalAbundanceMax68": 66.9660221504117,
+                                "PoissonFractionalAbundanceMin68": 66.3537498227368,
+                                "TiltCorrected": "No",
+                                "Ch1+Ch2+": 7583.0,
+                                "Ch1+Ch2-": 6870.0,
+                                "Ch1-Ch2+": 2207.0,
+                                "Ch1-Ch2-": 2041.0
+                            }
+                        },
+                        {
+                            "measurement identifier": "BIORAD_QUANTASOFT_TEST_ID_11",
+                            "measurement time": "1970-01-01T00:00:00+00:00",
+                            "target DNA description": "2",
+                            "sample document": {
+                                "sample identifier": "SMN2 Control 4 copies",
+                                "sample role type": "Control Sample Role",
+                                "well location identifier": "C02",
+                                "custom information document": {
+                                    "sample type": "PosCtrl"
+                                }
+                            },
+                            "device control aggregate document": {
+                                "device control document": [
+                                    {
+                                        "device type": "dPCR",
+                                        "device identifier": "N/A",
+                                        "reporter dye setting": "HEX"
+                                    }
+                                ]
+                            },
+                            "total partition count": {
+                                "value": 18701,
+                                "unit": "#"
+                            },
+                            "processed data aggregate document": {
+                                "processed data document": [
+                                    {
+                                        "number concentration": {
+                                            "value": 872.1064453125,
+                                            "unit": "#/μL"
+                                        },
+                                        "positive partition count": {
+                                            "value": 9790,
+                                            "unit": "#"
+                                        },
+                                        "negative partition count": {
+                                            "value": 8911,
+                                            "unit": "#"
+                                        }
+                                    }
+                                ]
+                            },
+                            "custom information document": {
+                                "Status": "OK",
+                                "Experiment": "DQ",
+                                "TargetType": "Reference",
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "Copies/20μLWell": 17442.12890625,
+                                "PoissonConfMax": 889.914489746094,
+                                "PoissonConfMin": 854.56396484375,
+                                "Copies/uL linked molecules": 9.74368167116553,
+                                "MeanAmplitudeOfPositives": 6014.10835270166,
+                                "MeanAmplitudeOfNegatives": 1340.46919139014,
+                                "MeanAmplitudeTotal": 3787.1259150541,
+                                "PoissonConfidenceMax68": 881.158508300781,
+                                "PoissonConfidenceMin68": 863.12353515625,
+                                "TiltCorrected": "No",
+                                "Ch1+Ch2+": 7583.0,
+                                "Ch1+Ch2-": 6870.0,
+                                "Ch1-Ch2+": 2207.0,
+                                "Ch1-Ch2-": 2041.0
+                            }
+                        }
+                    ],
+                    "container type": "well plate"
+                }
+            }
+        ],
+        "data system document": {
+            "file name": "ddpcr_package_quant.csv",
+            "UNC path": "tests/parsers/biorad_quantasoft/testdata/ddpcr_package_quant.csv",
+            "software name": "QuantaSoft",
+            "ASM converter name": "allotropy_bio_rad_quantasoft",
+            "ASM converter version": "0.1.152"
+        }
+    }
+}

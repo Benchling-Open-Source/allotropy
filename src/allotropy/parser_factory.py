@@ -50,6 +50,9 @@ from allotropy.parsers.benchling_empower.benchling_empower_parser import (
 from allotropy.parsers.biorad_bioplex_manager.biorad_bioplex_manager_parser import (
     BioradBioplexParser,
 )
+from allotropy.parsers.biorad_quantasoft.biorad_quantasoft_parser import (
+    BioradQuantasoftParser,
+)
 from allotropy.parsers.bmg_labtech_smart_control.bmg_labtech_smart_control_parser import (
     BmgLabtechSmartControlParser,
 )
@@ -152,6 +155,7 @@ class Vendor(Enum):
     BECKMAN_COULTER_BIOMEK = "BECKMAN_COULTER_BIOMEK"
     BECKMAN_ECHO_CHERRY_PICK = "BECKMAN_ECHO_CHERRY_PICK"
     BECKMAN_ECHO_PLATE_REFORMAT = "BECKMAN_ECHO_PLATE_REFORMAT"
+    BIORAD_QUANTASOFT = "BIORAD_QUANTASOFT"
     BMG_LABTECH_SMART_CONTROL = "BMG_LABTECH_SMART_CONTROL"
     BMG_MARS = "BMG_MARS"
     BECKMAN_PHARMSPEC = "BECKMAN_PHARMSPEC"
@@ -265,6 +269,7 @@ _VENDOR_TO_PARSER: dict[Vendor, type[VendorParser[Any, Any]]] = {
     Vendor.BECKMAN_VI_CELL_XR: ViCellXRParser,
     Vendor.BENCHLING_EMPOWER: BenchlingEmpowerParser,
     Vendor.BIORAD_BIOPLEX: BioradBioplexParser,
+    Vendor.BIORAD_QUANTASOFT: BioradQuantasoftParser,
     Vendor.BMG_LABTECH_SMART_CONTROL: BmgLabtechSmartControlParser,
     Vendor.BMG_MARS: BmgMarsParser,
     Vendor.CFXMAESTRO: CfxmaestroParser,
