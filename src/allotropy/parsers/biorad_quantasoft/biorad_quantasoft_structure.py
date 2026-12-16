@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from collections.abc import Iterable
+import math
 from pathlib import Path
-from typing import Any
+import re
 
 import pandas as pd
 
@@ -24,19 +24,25 @@ from allotropy.parsers.utils.pandas import map_rows, SeriesData
 from allotropy.parsers.utils.uuids import random_uuid_str
 
 
+def _get_finite_float(data: SeriesData, key: str | tuple[str, ...]) -> float | None:
+    """Read a number, returning None for text, empty cells, and values JSON can't hold (NaN, inf)."""
+    value = data.get(float, key)
+    return value if value is not None and math.isfinite(value) else None
+
+
 def _get_droplet_count(
     data: SeriesData, key: str | tuple[str, ...], well: str
 ) -> int | None:
-    """Read a droplet count, returning None if the cell is empty and raising if it is not a number."""
+    """Read a droplet count, returning None if the cell is empty and raising if it is invalid."""
     raw_value = data.get(str, key)
     if raw_value is None:
         return None
     value = data.get(float, key)
-    if value is None:
+    if value is None or not value.is_integer():
         name = key if isinstance(key, str) else key[0]
-        msg = f"Invalid value '{raw_value}' for '{name}' in well '{well}', expected a number."
+        msg = f"Invalid value '{raw_value}' for '{name}' in well '{well}', expected a whole number."
         raise AllotropeConversionError(msg)
-    return round(value)
+    return int(value)
 
 
 def _get_required_droplet_count(data: SeriesData, key: str, well: str) -> int:
@@ -45,15 +51,6 @@ def _get_required_droplet_count(data: SeriesData, key: str, well: str) -> int:
         msg = f"Unable to find '{key}' value for well '{well}'."
         raise AllotropeConversionError(msg)
     return value
-
-
-def _has_experiment_name(columns: Iterable[Any]) -> bool:
-    # QuantaSoft 1.x exports have the experiment type in "ExptType" and the experiment name in
-    # "Experiment". Later exports only have "Experiment", which holds the experiment type.
-    return (
-        constants.EXPERIMENT_TYPE_COLUMN in columns
-        and constants.EXPERIMENT_NAME_COLUMN in columns
-    )
 
 
 def create_measurement(data: SeriesData) -> Measurement | None:
@@ -81,61 +78,59 @@ def create_measurement(data: SeriesData) -> Measurement | None:
     # QuantaSoft reports text such as "No Call" instead of a concentration when a well could not be
     # quantified. The value is required by ASM, so report it as an error on the measurement.
     errors: list[Error] = []
-    concentration = data.get(float, constants.CONCENTRATION_COLUMNS)
+    concentration = _get_finite_float(data, constants.CONCENTRATION_COLUMNS)
     if concentration is None:
         errors.append(
             Error(
-                error=data.get(str, constants.CONCENTRATION_COLUMNS, NOT_APPLICABLE),
+                error=data.get(str, constants.CONCENTRATION_COLUMNS) or NOT_APPLICABLE,
                 error_feature="number concentration",
             )
         )
         concentration = NEGATIVE_ZERO
 
-    if _has_experiment_name(data.series.index):
-        # The experiment name is reported as the experimental data identifier of the well.
-        data.mark_read(constants.EXPERIMENT_NAME_COLUMN)
+    positive_partition_count = _get_required_droplet_count(
+        data, constants.POSITIVES_COLUMN, well
+    )
+    negative_partition_count = _get_required_droplet_count(
+        data, constants.NEGATIVES_COLUMN, well
+    )
+    sample_identifier = data.get(str, constants.SAMPLE_COLUMNS) or NOT_APPLICABLE
+    target_identifier = data.get(str, constants.TARGET_COLUMNS) or NOT_APPLICABLE
+    reporter_dye_setting = data.get(str, constants.REPORTER_DYE_COLUMN)
+    threshold = _get_finite_float(data, constants.THRESHOLD_COLUMNS)
 
     sample_type = data.get(str, constants.SAMPLE_TYPE_COLUMN)
     sample_custom_info = data.get_custom_keys(constants.SAMPLE_DESCRIPTION_COLUMNS)
-    sample_role_type = None
     if sample_type is not None:
-        sample_role_type = constants.SAMPLE_ROLE_TYPE_MAPPING.get(sample_type)
         # Keep the value as written by QuantaSoft, since not every sample type has an ASM role.
         sample_custom_info["sample type"] = sample_type
+
+    custom_info = data.get_unread()
+    # QuantaSoft 1.x has no sample type column, it writes the channel and type together, e.g.
+    # "Ch1Unknown". The channel tells the measurements of a well apart when the target is blank.
+    for column in constants.CHANNEL_AND_TYPE_COLUMNS:
+        if match := re.fullmatch(r"(Ch\d+)(.*)", str(custom_info.get(column))):
+            custom_info["channel"] = match.group(1)
+            sample_type = sample_type or match.group(2).strip()
 
     return Measurement(
         identifier=random_uuid_str(),
         # The export does not include the time the plate was read.
         measurement_time=DEFAULT_EPOCH_TIMESTAMP,
-        sample_identifier=data.get(str, constants.SAMPLE_COLUMNS, NOT_APPLICABLE),
-        sample_role_type=sample_role_type,
+        sample_identifier=sample_identifier,
+        sample_role_type=constants.SAMPLE_ROLE_TYPE_MAPPING.get(sample_type or ""),
         location_identifier=well,
-        target_identifier=data.get(str, constants.TARGET_COLUMNS, NOT_APPLICABLE),
+        target_identifier=target_identifier,
         concentration=concentration,
         total_partition_count=total_partition_count,
-        positive_partition_count=_get_required_droplet_count(
-            data, constants.POSITIVES_COLUMN, well
-        ),
-        negative_partition_count=_get_required_droplet_count(
-            data, constants.NEGATIVES_COLUMN, well
-        ),
-        reporter_dye_setting=data.get(str, constants.REPORTER_DYE_COLUMN),
-        fluorescence_intensity_threshold_setting=data.get(
-            float, constants.THRESHOLD_COLUMNS
-        ),
+        positive_partition_count=positive_partition_count,
+        negative_partition_count=negative_partition_count,
+        reporter_dye_setting=reporter_dye_setting,
+        fluorescence_intensity_threshold_setting=threshold,
         errors=errors or None,
         sample_custom_info=sample_custom_info,
-        custom_info=data.get_unread(),
+        custom_info=custom_info,
     )
-
-
-def _get_experiment_name(data: pd.DataFrame, well: str) -> str | None:
-    if not _has_experiment_name(data.columns):
-        return None
-    names = data.loc[
-        data[constants.WELL_COLUMN] == well, constants.EXPERIMENT_NAME_COLUMN
-    ].dropna()
-    return None if names.empty else str(names.iloc[0])
 
 
 def create_measurement_groups(data: pd.DataFrame) -> list[MeasurementGroup]:
@@ -155,9 +150,8 @@ def create_measurement_groups(data: pd.DataFrame) -> list[MeasurementGroup]:
         MeasurementGroup(
             measurements=measurements,
             plate_well_count=constants.PLATE_WELL_COUNT,
-            experimental_data_identifier=_get_experiment_name(data, well),
         )
-        for well, measurements in measurements_by_well.items()
+        for measurements in measurements_by_well.values()
     ]
 
 

@@ -19,6 +19,7 @@
                             "target DNA description": "GeneA",
                             "sample document": {
                                 "sample identifier": "007",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "A01"
                             },
                             "device control aggregate document": {
@@ -59,12 +60,14 @@
                             },
                             "custom information document": {
                                 "ExptType": "Absolute Quantification",
+                                "Experiment": "ABS",
                                 "TargetType": "Ch1Unknown",
                                 "Status": "Manual",
                                 "Supermix": "ddPCR Supermix for Probes (No dUTP)",
                                 "CopiesPer20uLWell": 2480.0,
                                 "PoissonConfMax": 130.0,
-                                "PoissonConfMin": 118.0
+                                "PoissonConfMin": 118.0,
+                                "channel": "Ch1"
                             }
                         },
                         {
@@ -73,6 +76,7 @@
                             "target DNA description": "GeneB",
                             "sample document": {
                                 "sample identifier": "007",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "A01"
                             },
                             "device control aggregate document": {
@@ -113,16 +117,17 @@
                             },
                             "custom information document": {
                                 "ExptType": "Absolute Quantification",
+                                "Experiment": "ABS",
                                 "TargetType": "Ch2Unknown",
                                 "Status": "Manual",
                                 "Supermix": "ddPCR Supermix for Probes (No dUTP)",
                                 "CopiesPer20uLWell": 7860.0,
                                 "PoissonConfMax": 405.0,
-                                "PoissonConfMin": 381.0
+                                "PoissonConfMin": 381.0,
+                                "channel": "Ch2"
                             }
                         }
                     ],
-                    "experimental data identifier": "Synthetic plate 1",
                     "container type": "well plate"
                 }
             },
@@ -139,6 +144,7 @@
                             "target DNA description": "GeneA",
                             "sample document": {
                                 "sample identifier": "NA",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "B01"
                             },
                             "device control aggregate document": {
@@ -187,9 +193,11 @@
                             },
                             "custom information document": {
                                 "ExptType": "Absolute Quantification",
+                                "Experiment": "ABS",
                                 "TargetType": "Ch1Unknown",
                                 "Status": "Manual",
-                                "Supermix": "ddPCR Supermix for Probes (No dUTP)"
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "channel": "Ch1"
                             }
                         },
                         {
@@ -198,6 +206,7 @@
                             "target DNA description": "GeneB",
                             "sample document": {
                                 "sample identifier": "NA",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "B01"
                             },
                             "device control aggregate document": {
@@ -246,13 +255,14 @@
                             },
                             "custom information document": {
                                 "ExptType": "Absolute Quantification",
+                                "Experiment": "ABS",
                                 "TargetType": "Ch2Unknown",
                                 "Status": "Manual",
-                                "Supermix": "ddPCR Supermix for Probes (No dUTP)"
+                                "Supermix": "ddPCR Supermix for Probes (No dUTP)",
+                                "channel": "Ch2"
                             }
                         }
                     ],
-                    "experimental data identifier": "Synthetic plate 1",
                     "container type": "well plate"
                 }
             },
@@ -269,6 +279,7 @@
                             "target DNA description": "GeneA",
                             "sample document": {
                                 "sample identifier": "NTC",
+                                "sample role type": "Blank Role",
                                 "well location identifier": "D01"
                             },
                             "device control aggregate document": {
@@ -309,12 +320,14 @@
                             },
                             "custom information document": {
                                 "ExptType": "Absolute Quantification",
-                                "TargetType": "Ch1Unknown",
+                                "Experiment": "ABS",
+                                "TargetType": "Ch1NTC",
                                 "Status": "Manual",
                                 "Supermix": "ddPCR Supermix for Probes (No dUTP)",
                                 "CopiesPer20uLWell": 0.0,
                                 "PoissonConfMax": 0.0,
-                                "PoissonConfMin": 0.0
+                                "PoissonConfMin": 0.0,
+                                "channel": "Ch1"
                             }
                         },
                         {
@@ -323,6 +336,7 @@
                             "target DNA description": "GeneB",
                             "sample document": {
                                 "sample identifier": "NTC",
+                                "sample role type": "Blank Role",
                                 "well location identifier": "D01"
                             },
                             "device control aggregate document": {
@@ -363,16 +377,17 @@
                             },
                             "custom information document": {
                                 "ExptType": "Absolute Quantification",
-                                "TargetType": "Ch2Unknown",
+                                "Experiment": "ABS",
+                                "TargetType": "Ch2NTC",
                                 "Status": "Manual",
                                 "Supermix": "ddPCR Supermix for Probes (No dUTP)",
                                 "CopiesPer20uLWell": 3.16,
                                 "PoissonConfMax": 0.377,
-                                "PoissonConfMin": 0.0
+                                "PoissonConfMin": 0.0,
+                                "channel": "Ch2"
                             }
                         }
                     ],
-                    "experimental data identifier": "Synthetic plate 1",
                     "container type": "well plate"
                 }
             }

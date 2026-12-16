@@ -19,6 +19,7 @@
                             "target DNA description": "Consensus_FAM",
                             "sample document": {
                                 "sample identifier": "Dean",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "A01"
                             },
                             "device control aggregate document": {
@@ -72,7 +73,8 @@
                                 "TargetAssayNumber": 1.0,
                                 "MeanAmplitudeofPositives": 8829.6,
                                 "MeanAmplitudeofNegatives": 1321.3,
-                                "MeanAmplitudeTotal": 2223.5
+                                "MeanAmplitudeTotal": 2223.5,
+                                "channel": "Ch1"
                             }
                         },
                         {
@@ -81,6 +83,7 @@
                             "target DNA description": "WTspecific_HEX",
                             "sample document": {
                                 "sample identifier": "Dean",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "A01"
                             },
                             "device control aggregate document": {
@@ -134,7 +137,8 @@
                                 "TargetAssayNumber": 1.0,
                                 "MeanAmplitudeofPositives": 6197.4,
                                 "MeanAmplitudeofNegatives": 1343.9,
-                                "MeanAmplitudeTotal": 1950.7
+                                "MeanAmplitudeTotal": 1950.7,
+                                "channel": "Ch2"
                             }
                         }
                     ],
@@ -154,6 +158,7 @@
                             "target DNA description": "Consensus_FAM",
                             "sample document": {
                                 "sample identifier": "Dave",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "A05"
                             },
                             "device control aggregate document": {
@@ -207,7 +212,8 @@
                                 "TargetAssayNumber": 1.0,
                                 "MeanAmplitudeofPositives": 8753.9,
                                 "MeanAmplitudeofNegatives": 1425.4,
-                                "MeanAmplitudeTotal": 2337.2
+                                "MeanAmplitudeTotal": 2337.2,
+                                "channel": "Ch1"
                             }
                         },
                         {
@@ -216,6 +222,7 @@
                             "target DNA description": "WTspecific_HEX",
                             "sample document": {
                                 "sample identifier": "Dave",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "A05"
                             },
                             "device control aggregate document": {
@@ -269,7 +276,8 @@
                                 "TargetAssayNumber": 1.0,
                                 "MeanAmplitudeofPositives": 6104.9,
                                 "MeanAmplitudeofNegatives": 1466.0,
-                                "MeanAmplitudeTotal": 1941.3
+                                "MeanAmplitudeTotal": 1941.3,
+                                "channel": "Ch2"
                             }
                         }
                     ],
@@ -289,6 +297,7 @@
                             "target DNA description": "Consensus_FAM",
                             "sample document": {
                                 "sample identifier": "Mike",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "C01"
                             },
                             "device control aggregate document": {
@@ -342,7 +351,8 @@
                                 "TargetAssayNumber": 1.0,
                                 "MeanAmplitudeofPositives": 8952.0,
                                 "MeanAmplitudeofNegatives": 1230.1,
-                                "MeanAmplitudeTotal": 1926.6
+                                "MeanAmplitudeTotal": 1926.6,
+                                "channel": "Ch1"
                             }
                         },
                         {
@@ -351,6 +361,7 @@
                             "target DNA description": "WTspecific_HEX",
                             "sample document": {
                                 "sample identifier": "Mike",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "C01"
                             },
                             "device control aggregate document": {
@@ -404,7 +415,8 @@
                                 "TargetAssayNumber": 1.0,
                                 "MeanAmplitudeofPositives": 6431.1,
                                 "MeanAmplitudeofNegatives": 1317.4,
-                                "MeanAmplitudeTotal": 1788.3
+                                "MeanAmplitudeTotal": 1788.3,
+                                "channel": "Ch2"
                             }
                         }
                     ],
@@ -424,6 +436,7 @@
                             "target DNA description": "Consensus_FAM",
                             "sample document": {
                                 "sample identifier": "Emily",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "C05"
                             },
                             "device control aggregate document": {
@@ -477,7 +490,8 @@
                                 "TargetAssayNumber": 1.0,
                                 "MeanAmplitudeofPositives": 8389.2,
                                 "MeanAmplitudeofNegatives": 1494.6,
-                                "MeanAmplitudeTotal": 1538.6
+                                "MeanAmplitudeTotal": 1538.6,
+                                "channel": "Ch1"
                             }
                         },
                         {
@@ -486,6 +500,7 @@
                             "target DNA description": "WTspecific_HEX",
                             "sample document": {
                                 "sample identifier": "Emily",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "C05"
                             },
                             "device control aggregate document": {
@@ -539,7 +554,8 @@
                                 "TargetAssayNumber": 1.0,
                                 "MeanAmplitudeofPositives": 5565.2,
                                 "MeanAmplitudeofNegatives": 1751.1,
-                                "MeanAmplitudeTotal": 1781.1
+                                "MeanAmplitudeTotal": 1781.1,
+                                "channel": "Ch2"
                             }
                         }
                     ],
@@ -559,6 +575,7 @@
                             "target DNA description": "Consensus_FAM",
                             "sample document": {
                                 "sample identifier": "Mary",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "F05"
                             },
                             "device control aggregate document": {
@@ -612,7 +629,8 @@
                                 "TargetAssayNumber": 1.0,
                                 "MeanAmplitudeofPositives": 8860.2,
                                 "MeanAmplitudeofNegatives": 1320.5,
-                                "MeanAmplitudeTotal": 1858.9
+                                "MeanAmplitudeTotal": 1858.9,
+                                "channel": "Ch1"
                             }
                         },
                         {
@@ -621,6 +639,7 @@
                             "target DNA description": "WTspecific_HEX",
                             "sample document": {
                                 "sample identifier": "Mary",
+                                "sample role type": "Sample Role",
                                 "well location identifier": "F05"
                             },
                             "device control aggregate document": {
@@ -674,7 +693,8 @@
                                 "TargetAssayNumber": 1.0,
                                 "MeanAmplitudeofPositives": 6326.7,
                                 "MeanAmplitudeofNegatives": 1382.2,
-                                "MeanAmplitudeTotal": 1680.9
+                                "MeanAmplitudeTotal": 1680.9,
+                                "channel": "Ch2"
                             }
                         }
                     ],

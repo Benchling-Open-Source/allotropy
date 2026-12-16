@@ -1,3 +1,4 @@
+from pathlib import Path
 import re
 
 import pytest
@@ -36,9 +37,13 @@ def test_missing_required_column() -> None:
         )
 
 
-def test_non_numeric_droplet_count() -> None:
+@pytest.mark.parametrize("value", ["abc", "NaN", "Infinity", "4318.6"])
+def test_invalid_droplet_count(value: str, tmp_path: Path) -> None:
+    template = Path(f"{TESTDATA}/errors/synthetic_non_numeric_positives.csv")
+    test_file = tmp_path / "invalid_positives.csv"
+    test_file.write_text(template.read_text().replace("abc", value))
     with pytest.raises(
         AllotropeConversionError,
-        match="Invalid value 'abc' for 'Positives' in well 'A01', expected a number.",
+        match=f"Invalid value '{value}' for 'Positives' in well 'A01', expected a whole number.",
     ):
-        from_file(f"{TESTDATA}/errors/synthetic_non_numeric_positives.csv", VENDOR_TYPE)
+        from_file(str(test_file), VENDOR_TYPE)
